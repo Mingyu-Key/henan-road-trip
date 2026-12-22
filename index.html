@@ -60,6 +60,11 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 #roadTip,#roadPin{position:absolute;z-index:3;pointer-events:none;--tone:#087c83}
 #roadPin{width:13px;height:13px;transform:translate(-50%,-50%);background:var(--tone);border:2px solid white;border-radius:50%;box-shadow:0 0 0 5px #ffffff70,0 2px 6px #1f302f66}
 #roadTip{background:#fffef9;border-left:4px solid var(--tone);border-radius:12px;box-shadow:0 5px 24px #172d2833;padding:11px 15px;line-height:1.6;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#roadTip{max-width:calc(100% - 12px);white-space:normal}
+#roadTip section+section{border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+#roadTip section{line-height:1.55}
+#roadTip section b{display:flex;justify-content:space-between;gap:12px}
+#roadTip section span{font-weight:500;font-size:12px}
 #roadTip b{display:block;color:var(--tone);font-size:14px}#roadTip strong{font-size:18px}#roadTip small{display:block;color:#5e7268;font-size:12px}
 </style></head><body>
 <svg style="display:none"><defs>
@@ -70,17 +75,17 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
 </defs></svg>
 <header><div class="brand"><span class="stamp">豫</span><div><h1>河南五日自驾地图</h1><p>开封游园 · 夜宿洛阳 · 栾川登高</p></div></div><nav>
-<label class="date" title="更改第 1 天日期"><svg><use href="#cal"/></svg><span id="dates"></span><input id="date" type="date" aria-label="更改第 1 天日期" value="2027-01-15"></label>
+<label class="date" title="更改第 1 天日期"><svg><use href="#cal"/></svg><span id="dates"></span><input id="date" type="date" aria-label="更改第 1 天日期" value="2027-01-25"></label>
 <button id="moneyOpen" aria-label="查看及调整五日预算">预算 <strong id="estimate"></strong></button>
 <button id="guide"><svg><use href="#list"/></svg>出行清单</button>
 <button class="mount"><svg><use href="#mt"/></svg>老君山 3D</button></nav></header>
 <main><aside><div id="plan"></div></aside>
 <section id="view" aria-label="河南三维地形自驾路线图">
-<canvas id="land"></canvas><canvas id="route" aria-label="悬停或轻点自驾路线查看车程，拖动旋转，滚轮缩放，双指平移"></canvas>
+<canvas id="land"></canvas><canvas id="route" aria-label="悬停或轻点虚线查看往返时刻，实线查看车程，拖动旋转，滚轮缩放，双指平移"></canvas>
 <div id="roadPin" hidden></div><div id="roadTip" role="tooltip" hidden></div>
 <div class="actions float" id="days"></div>
 <button class="tool float" id="flat"><svg><use href="#layers"/></svg><span>俯视图</span></button>
-<div class="help">悬停自驾线看车程 · 拖动旋转 · 滚轮缩放 · Shift 拖动平移</div>
+<div class="help">悬停虚线看往返时间，实线看车程 · 拖动旋转 · 滚轮缩放 · Shift 拖动平移</div>
 <div class="tools float"><button id="north" title="正北朝上">N<svg id="needle" viewBox="0 0 20 20"><path d="M10 1 17 18 10 14 3 18Z" fill="#b45031" stroke="none"/></svg></button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg></button></div>
 <div class="legend float"><span><i style="--c:#355f79;border-top-style:dashed"></i><span id="pathType">高铁</span></span><span><i style="--c:#087c83"></i>经开封</span><span><i style="--c:#e46025"></i>去栾川</span><span><i style="--c:#8753ab"></i>回周口</span></div>
 <button id="source" class="credit">地图说明与来源</button>
@@ -92,7 +97,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <div class="total"><small id="group"></small><div><b id="bill" aria-live="polite"></b><span>你付约 <em id="pp"></em></span></div><div id="breakbar"></div><small id="others"></small><br><small id="reserve"></small></div>
 <div id="items"></div>
 <p id="math"></p>
-<p>按 1 月中旬的行程估算。住宿、租车和餐费为预留金额，非实时订单报价。可退押金、购物和广东端接送另计。</p>
+<p>按 1 月下旬的行程估算。住宿、租车和餐费为预留金额，非实时订单报价。可退押金、购物和广东端接送另计。</p>
 </section>
 <form id="rates">
 <fieldset><legend>同行与个人交通</legend><div class="fields" id="groupFields"></div><div class="fields" id="rideFields"></div><p id="modeNote"></p></fieldset>
@@ -199,23 +204,25 @@ function updateDays(){
   ['下午','新郑机场直飞广州白云机场','买票前确认含税总价和行李额度。回东莞另核对机场巴士或接送车，避免太晚到达。']
  ],'按含税机票 650 元、河南高铁和地铁 80 元估算。若接驳时间紧张，改选高铁返程。'];
  const eve=out==='eve',dawn=back==='dawn';
- if(eve)days[0]=['前晚出发，傍晚抵达周口东','广州白云站 → 郑州站 → 周口东','前晚 20:43 至当天 17:49','住周口东站附近',[
-  [date(-1)+' 18:10','从广州东站前往广州白云站','请导航到广州白云火车站，留足晚高峰通勤和安检时间。'],
+ if(eve)days[0]=['前晚出发，下午抵达周口东','广州白云站 → 郑州站 → 周口东','20:43 至次日 15:19','住周口东站附近',[
+  [date(-1)+' 18:00','从广州东站前往广州白云站','请导航到广州白云火车站，留足晚高峰通勤和安检时间。'],
   ['前晚 20:43','D130 卧铺过夜','广州白云站出发，次日 12:50 到郑州站。可选二等卧或一等卧。想坐硬卧可查 Z236，20:00 出发，次日 12:35 到。'],
-  ['16:12–17:49','G6649 到周口东','在郑州站吃午饭，同站换乘。请核对站名，去程在郑州站，返程动卧在郑州东站。',['周口东站']],
-  baseDays[0][4][2],baseDays[0][4][3]
+  ['12:50–13:57','郑州站同站换乘 · 1 小时 07 分','在站内吃午饭，留意下一趟检票口。去程在郑州站，返程动卧在郑州东站。'],
+  ['13:57–15:19','T3207 到周口东','车程 1 小时 22 分。若前车晚点，可查同站 T7849（16:12–17:49）。',['周口东站']],
+  ['15:19–17:30','会合、入住周口','与两位朋友会合，先到酒店放行李、休息。'],
+  ['17:30–18:30','周口东附近取车','核对租期和还车时限，验车拍照。晚餐后早点休息。']
  ],'前一晚出发，整趟跨 6 个自然日。车次为参考，部分日期不开行。订票前请在 12306 分别核对两天的车次与铺位。'];
  if(dawn){
   days[3]=[baseDays[3][0],baseDays[3][1],baseDays[3][2],'夜宿动卧',[
    ...baseDays[3][4].slice(0,3),
    ['17:00–18:30','加油还车、吃晚饭','按合同补油，验车结算。与朋友在周口东站附近吃饭，建议 19:45 前到站。'],
-   ['20:44–21:37','G2812 周口东到郑州东','在郑州东站同站换乘，预留 1 小时 53 分钟。',['周口东站']],
-   ['23:30','D927 动卧回广州南','选择动卧席位，次日 06:52 到广州南。']
+   ['20:44–21:37','G1502 周口东到郑州东','在郑州东站同站换乘，预留 1 小时 48 分钟。',['周口东站']],
+   ['23:25','K927 动卧回广州南','当晚是否开行待确认。选择动卧席位，次日 06:50 到广州南。']
   ],'遇到降雪、堵车或疲劳，优先取消鸡冠洞，提前返程。先确认动卧开行和余票，再订接驳车。'];
-  days[4]=['睡醒到广州南','郑州东 → 广州南','06:52 到站','当天到家',[
-   ['前晚 23:30','郑州东乘 D927','前一晚从周口东坐 G2812 到郑州东，再换乘动卧。请按第 4 天日期购票。'],
-   ['06:52','广州南站下车','带齐行李，换地铁或打车回家。回东莞另查广州南到虎门的班次。'],
-   ['其他选择','核对到达站','另可查 D923，23:45 至次日 06:47 到广州南，或 D903，23:25 至次日 06:29 到广州站。']
+  days[4]=['睡醒到广州南','周口东 → 郑州东 → 广州南','06:50 到站','当天到家',[
+   ['前晚 23:25','郑州东乘 K927','前一晚从周口东坐 G1502 到郑州东，再换乘动卧。请按第 4 天日期购票。'],
+   ['06:50','广州南站下车','带齐行李，换地铁或打车回家。回东莞另查广州南到虎门的班次。'],
+   ['其他选择','核对到达站','动卧不开时，提前改查 T2402（周口东 19:47 至郑州站 20:56），同站换 N53（22:37 至次日 15:31 广州白云）。两段都要换，务必先核实余票。']
   ],'列车时刻均为参考，部分日期不开行。请在铁路 12306 核对列车、到达站及动卧席位。'];
  }
  const nights=2-Number(night)-Number(dawn);
@@ -224,7 +231,7 @@ function updateDays(){
  $('rentalHint').textContent=(night?'第 2 天约 10 点取车':'第 1 天约 18 点取车')+'，第 4 天约 18 点还车。周口东同店，按 3 天预留，含基本保障与服务费。主线约 825 公里。';
  $('zkCount').textContent='周口 × '+nights+' 晚';
  $('modeNote').textContent=(eve?'去程按二等卧及换乘合计预留 550 元。':'')+(dawn?'回程按高铁及动卧合计预留 950 元。卧铺为预算占位，非已查票价。':'')+(night?'硬卧 311 元＋转站打车 30 元。':'')+([out,back].includes('air')?'飞机每程按含税 650 元＋河南接驳 80 元试算，无实时锁价。':'')+'下拉框为参考单价，实际总价可在下方修改。广东端到站、到机场及额外行李费另计。';
- $('pathType').textContent=(night||eve||dawn)&&back!=='air'?'铁路':([out,back].includes('air')?'空铁':'高铁');
+ $('pathType').textContent=[out,back].includes('air')?'空铁':night||eve||dawn?'铁路':'高铁';
 }
 function modePicker(){
  return '<div class="picker">'+[['station','去程','out'],['back','返程','back']].map(([field,title,dir])=>'<label>'+title+'<select aria-label="'+title+'交通" onchange="setRide(\''+field+'\',this.value)">'+choices(dir).replace('value="'+ride[field].value+'"','selected value="'+ride[field].value+'"')+'</select></label>').join('')+'</div>';
@@ -245,7 +252,7 @@ ${link('https://trains.ctrip.com/trainbooking/guangzhou-zhengzhou','广州至郑
 <p>卧铺及航班为参考时刻。机票按预算试算，未核实出行日早班机价格。直达卧铺返程参考为周口 13:10 发、次日 11:26 到，与第 4 天傍晚还车冲突。</p>
 ${link(nightSchedule,'直达卧铺')}${link(airSchedule,'广州飞郑州')}${link(transfers,'新郑机场地铁')}${link('https://trains.ctrip.com/trainbooking/zhengzhou-zhoukou/gaotie','河南段高铁')}
 <p>夜间换乘车次仅供排期，卧铺请按购票时所选席别调整金额。</p>
-${link('https://huoche.qunar.com/train/tickets/guangzhoubaiyun-to-zhengzhou/2026-12-22','D130 / Z236')}${link('https://huoche.qunar.com/train/timetable/G6649','G6649')}${link('https://huoche.qunar.com/train/timetable/G2812','G2812')}${link('https://huoche.qunar.com/train/tickets/zhengzhoudong-to-guangzhou/2026-12-21','返程动卧')}
+${link('https://huoche.qunar.com/train/tickets/guangzhoubaiyun-to-zhengzhou/2026-12-28','D130 / Z236')}${link('https://huoche.qunar.com/train/tickets/zhengzhoudong-to-zhoukoudong/2026-12-28','T3207')}${link('https://huoche.qunar.com/train/tickets/zhoukoudong-to-zhengzhoudong/2026-12-31','G1502')}${link('https://huoche.qunar.com/train/tickets/zhengzhoudong-to-guangzhou/2026-12-31','返程动卧')}
 <p>按公开路网估得高速约 667 公里。一类客车参考 0.45–0.55 元/公里，取中间值约 334 元，实际按收费站和车型结算。油价采用 2026 年 12 月河南 92 号参考价。</p>
 ${link('https://www.hnls.gov.cn/contents/65415/455803.html','通行费标准')}${link('https://www.756657.com/henan/20261222.html','油价参考')}${link('https://www.1hai.cn/Help/HelpContent?isLimitRules=False&menuId=53','租车计费')}
 <p>景点按成人常规票价估算，未含景交车、付费演出及冬季装备。房费按舒适型酒店预留，实际以入住日和房型为准。</p>
@@ -307,7 +314,7 @@ function panel(){
  '<div class="note">'+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===4?-1:day+1)+')">'+(day===4?'五日总览':'后一天')+'</button></div></div>';
  document.querySelector('aside').scrollTop=0;
 }
-$('date').onchange=()=>{if($('date').value){updateDays();panel()}else $('date').value=$('date').defaultValue};
+$('date').onchange=()=>{if($('date').value){updateDays();panel();paint()}else $('date').value=$('date').defaultValue};
 function notes(title,html){$('nt').textContent=title;$('content').innerHTML=html;$('notes').showModal()}
 $('guide').onclick=()=>notes('出行清单',`
 <h3>按出发日期倒推</h3>
@@ -320,7 +327,7 @@ $('guide').onclick=()=>notes('出行清单',`
 <h3>冬季出发前</h3><p>身份证、驾驶证、保暖中层、防风外套、帽子手套、防滑鞋、适用的防滑装备、充电宝和热水。出发前一天及当天早上查河南高速路况和老君山公告。遇封闭不进山，必要时调整返程票。</p>
 <p>${link(rail,'铁路 12306')}${link(lj,'老君山入园须知')}${link('https://www.qmsyun.com/Mobile_page/o_program.php','清明上河园节目表')}${link('https://www.jiguandong.com/','鸡冠洞')}</p>`);
 $('source').onclick=()=>notes('地图说明与来源',`
-<p>本图为河南旅行规划示意。地形为真实高程数据，竖向放大便于看清山脉。景点按区域标注，部分靠近的地点合并显示。虚线按所选交通方式示意广东往返周口的方向，不代表真实航路或铁路轨迹。点击 D1、D5 分别查看。</p>
+<p>本图为河南旅行规划示意。地形为真实高程数据，竖向放大便于看清山脉。景点按区域标注，部分靠近的地点合并显示。虚线按所选交通方式示意广东往返周口的方向，不代表真实航路或铁路轨迹。悬停或轻点虚线查看时刻，D1、D5 分别查看去程和返程。跨日车次按上车日购票，时间为参考，以 12306 为准。</p>
 <p>自驾线按公开道路规划，里程按周口东、开封清明上河园迎宾门附近、洛阳洛龙区、老君山游客中心、栾川县城、鸡冠洞、周口东依次估算，约 825 公里。不含酒店、停车场及接驳绕行。行驶时间留有休息余量，非实时导航。</p>
 <h3>预订与游览</h3>
 <p>${link('https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0','铁路预售规则')}${link('https://train.qunar.com/train/tickets/guangzhoubaiyun-to-zhoukou/2026-12-22','去程历史参考')}${link('https://huoche.qunar.com/train/tickets/zhoukou-to-guangzhounan/2026-12-22','回程历史参考')}${link('https://www.qmsyun.com/Mobile_page/o_program.php','清明上河园节目表')}${link('https://kf.bendibao.com/tour/2026917/24791.shtm','清明上河园票价')}${link('https://www.laojunshan.cn/nd.jsp?id=2489','老君山冬游')}${link('https://www.laojunshan.cn/nd.jsp?id=2592','老君山门票')}${link(lj,'入园须知')}${link('https://www.jiguandong.com/','鸡冠洞')}${link('https://m.ly.com/scenery_1/detail/?sceneryId=7974','鸡冠洞票价参考')}</p>
@@ -395,7 +402,22 @@ const drives=[
  [3,'鸡冠洞 → 周口东站',333,'3小时50分','5小时30分']
 ];
 const roadTip=$('roadTip'),roadPin=$('roadPin');
-let screenRoads=[],activeRoad=-1;
+let screenRoads=[],railTips=[],activeRoad=-1;
+function travelTip(mode,back){
+ const title=back?'返程':'去程',start=back?(mode==='dawn'?3:4):(mode==='eve'?-1:0);
+ const when=date(start).split(' ')[0];
+ let info;
+ if(mode==='eve')info=['18小时36分','广州白云 20:43 → 次日 12:50 郑州 · D130','郑州 13:57 → 15:19 周口东 · T3207','16小时07分 ＋ 换乘 1小时07分 ＋ 1小时22分'];
+ if(mode==='dawn')info=['10小时06分','周口东 20:44 → 21:37 郑州东 · G1502','郑州东 23:25 → 次日 06:50 广州南 · K927','53分 ＋ 换乘 1小时48分 ＋ 7小时25分'];
+ if(mode==='night')info=['19小时44分','广州白云 13:06 → 次日 08:50 周口站','下车后打车前往周口东站','历史直达卧铺时刻，未计打车时间'];
+ if(mode==='air')info=back?['约 6.5–7 小时','周口东 → 郑州航空港 → 新郑机场 → 广州','高铁约 40–55 分，转机至少留 3.5 小时','飞行约 2 小时 15 分，具体时间看航班']:['约 5–6 小时','广州白云机场 08:35 → 10:50 新郑机场','转郑州航空港站，预留至少 2 小时','高铁到周口东约 40–55 分，航班仅供参考'];
+ if(mode==='gz'||mode==='hm'){
+  const route=days[back?4:0];
+  info=[route[2],route[1],'郑州东同站换乘，预留 45–60 分钟','按实际车次购票，含换乘预估'];
+ }
+ const [duration,first,second,note]=info;
+ return '<section><b>'+title+' · '+duration+'<span>'+when+' 出发</span></b>'+first+'<br>'+second+'<small>'+note+'</small></section>';
+}
 function clearRoad(){
  roadTip.hidden=roadPin.hidden=true;
  activeRoad=-1;
@@ -414,14 +436,19 @@ function inspectRoad(x,y,radius){
  if(leg<0){clearRoad();return}
  if(leg!==activeRoad){
   activeRoad=leg;
-  const [id,name,km,time,planned]=drives[leg];
-  roadTip.innerHTML='<b>D'+(id+1)+'　'+name+'</b>开车约 <strong>'+time+'</strong> · '+km+' 公里<small>行程预留 '+planned+' · 非实时路况</small>';
-  for(const el of [roadTip,roadPin]){el.style.setProperty('--tone',colors[id]);el.hidden=false}
+  if(leg<drives.length){
+   const [id,name,km,time,planned]=drives[leg];
+   roadTip.innerHTML='<b>D'+(id+1)+'　'+name+'</b>开车约 <strong>'+time+'</strong> · '+km+' 公里<small>行程预留 '+planned+' · 非实时路况</small>';
+  }else{
+   roadTip.innerHTML=railTips[leg-drives.length]+'<small>参考时刻 · 开行和余票以 12306 或航司为准</small>';
+  }
+  const tone=colors[leg<drives.length?drives[leg][0]:0];
+  for(const el of [roadTip,roadPin]){el.style.setProperty('--tone',tone);el.hidden=false}
  }
  roadPin.style.left=px+'px';roadPin.style.top=py+'px';
  const tw=roadTip.offsetWidth,th=roadTip.offsetHeight;
  roadTip.style.left=Math.max(6,Math.min(w-tw-6,px-tw/2))+'px';
- roadTip.style.top=(py>th+22?py-th-16:py+16)+'px';
+ roadTip.style.top=Math.max(6,Math.min(h-th-6,py>th+22?py-th-16:py+16))+'px';
 }
 const stat=roads[0][0],luo=roads[1].at(-1),mount=roads[2].at(-1),town=roads[3].at(-1),cave=roads[4].at(-1),railPath=[[160,1140],[115,660],[67,350],[80,35],[56,-304],[200,-160],[297,18],stat];
 function draw(){
@@ -448,10 +475,21 @@ function draw(){
  const legs=day===4?[ride.back.value]:day===0?[ride.station.value]:[ride.station.value,ride.back.value];
  const airport=[104,-222],stationOld=[406,189],hasRail=legs.includes('gz')||legs.includes('dawn')||legs.includes('hm'),hasAir=legs.includes('air'),hasNight=legs.includes('night');
  const intercity=[];
- if(hasRail)intercity.push(railPath);
- if(legs.includes('eve'))intercity.push([...railPath.slice(0,4),cities['郑州'],...railPath.slice(5)]);
- if(hasAir)intercity.push([railPath[0],[12,735],[-9,416],[15,65],airport,[111,-191],[250,-55],stat]);
- if(hasNight)intercity.push([railPath[0],[115,660],cities['驻马店'],cities['漯河'],stationOld,stat]);
+ railTips=[];
+ if(train||day<0){
+  const paths={
+   rail:!hasRail&&legs.includes('eve')?[...railPath.slice(0,4),cities['郑州'],...railPath.slice(5)]:railPath,
+   air:[railPath[0],[12,735],[-9,416],[15,65],airport,[111,-191],[250,-55],stat],
+   night:[railPath[0],[115,660],cities['驻马店'],cities['漯河'],stationOld,stat]
+  };
+  legs.forEach((mode,i)=>{
+   const path=mode==='air'?paths.air:mode==='night'?paths.night:paths.rail;
+   const tip=travelTip(mode,day===4||i===1);
+   const k=intercity.indexOf(path);
+   if(k>=0){railTips[k]+=tip;return}
+   intercity.push(path);screenRoads.push(path.map(project));railTips.push(tip);
+  });
+ }
  const segments=[...intercity.map(path=>[path,day===4?4:0]),[roads[0],1],[roads[1],1],[roads[2].concat(roads[3]),2],[roads[4].concat(roads[5]),3]];
  for(const [path,id] of segments){
   if(day!==-1&&id!==day)continue;
@@ -490,7 +528,7 @@ function draw(){
   if(hasAir)label(airport,'新郑机场','转郑州航空港站',day===4?4:0,tight?25:40,tight?35:53);
   if(hasRail)label(railPath[4],legs.includes('eve')?'郑州':'郑州东',legs.includes('eve')?'去程郑州 · 返程郑州东':'同站换乘',day===4?4:0,tight?-20:-37,tight?29:45);
   if(legs.includes('eve')&&!hasRail)label(cities['郑州'],'郑州站','同站换乘',0,tight?-20:-37,tight?29:45);
-  label(railPath[0],day===4?'往广东':day===0?'从广东来':'往返广东',day===-1?'去返可分别选择':modes[legs[0]][0],day===4?4:0,tight?55:82,4)
+  label(railPath[0],day===4?'往广东':day===0?'从广东来':'往返广东',day===-1?'轻点虚线看时间':modes[legs[0]][0],day===4?4:0,tight?55:82,4)
  }
  for(const [name,p] of Object.entries(cities)){
   if(['周口','洛阳','郑州','开封'].includes(name)||tight&&['鹤壁','济源','许昌','漯河','焦作','平顶山'].includes(name))continue;
