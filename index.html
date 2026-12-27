@@ -90,8 +90,10 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 #compareBox footer{font-size:12px;color:#58695e;margin-top:12px}
 @media(max-width:1050px){#switcher{gap:10px;padding:0 14px}#choices button{padding:7px 11px}}
 @media(max-width:900px){#switcher>strong{display:none}.option{grid-template-columns:1fr 1.3fr 1fr 1fr;gap:7px}.optionName{grid-column:1/4}.option .optionName small{display:inline;margin-left:9px}.option em{grid-area:1/4;text-align:right}#view{height:clamp(355px,48dvh,565px)}}
-@media(max-width:700px){#switcher{padding:7px 10px;gap:6px;height:auto}#choices{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#choices button,#compare{padding:5px 0;font-size:12px;line-height:17px}#choices b{display:block;font-size:11px;margin:0}#compare{flex-direction:column;gap:0;padding:5px 9px}#compare svg{height:17px}#compareBox{padding:15px}.option{padding:10px;gap:6px}.option .optionName small{display:block;margin:0}#compareBox h2{font-size:19px}#compareBox .top{top:-16px}.option strong{font-size:13px}.option strong:nth-child(3){font-size:12px}.option small{font-size:11px}#compareBox p{line-height:1.5}}
-@media(max-width:365px){#choices button,#compare{font-size:11px}#compare{padding:5px}#switcher{padding:7px 5px}.option strong{font-size:12px}}
+.visit{display:block;margin-top:12px;border-radius:9px;border:1px solid #b5cfc1;background:#eef6f0;color:var(--ink);padding:9px 13px;font-weight:600}
+@media(max-width:980px){#switcher>strong{display:none}#choices{gap:5px}#choices button,#compare{padding:6px 8px;font-size:13px}}
+@media(max-width:790px){#switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:5px;height:auto}#choices{display:contents}#switcher #compare{margin:0;justify-content:center;flex-direction:row;gap:4px}#choices button b{display:inline;margin-right:4px}#choices button,#compare{padding:5px 0;font-size:12px;line-height:17px}#choices b{display:block;font-size:11px;margin:0}#compare{flex-direction:column;gap:0;padding:5px 9px}#compare svg{height:17px}#compareBox{padding:15px}.option{padding:10px;gap:6px}.option .optionName small{display:block;margin:0}#compareBox h2{font-size:19px}#compareBox .top{top:-16px}.option strong{font-size:13px}.option strong:nth-child(3){font-size:12px}.option small{font-size:11px}#compareBox p{line-height:1.5}}
+@media(max-width:365px){#choices button b{margin-right:2px}#choices button,#compare{font-size:11px}#compare{padding:5px}#switcher{padding:7px 5px}.option strong{font-size:12px}}
 </style></head><body>
 <svg style="display:none"><defs>
 <symbol id="mt" viewBox="0 0 24 24"><path d="m2 19 8-15 6 12 3-6 4 9H2Zm5-9 3 2 2-2"/></symbol>
@@ -128,7 +130,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <div class="total"><small id="group"></small><div><b id="bill" aria-live="polite"></b><span>你付约 <em id="pp"></em></span></div><div id="breakbar"></div><small id="others"></small><br><small id="reserve"></small></div>
 <div id="items"></div>
 <p id="math"></p>
-<p>按 1 月下旬的行程估算。默认免费用车，油费、通行费和停车另列。票价、房价和餐费是预留金额。购物、额外行李及广东端接送另计。</p>
+<p>按 1 月下旬出发估算。默认免费用车，油费、通行费和停车另列。票价、房价和餐费是预留金额。购物、额外行李及广东端接送另计。</p>
 </section>
 <form id="rates">
 <fieldset><legend>同行与个人交通</legend><div class="fields" id="groupFields"></div><div class="fields" id="rideFields"></div><p id="modeNote"></p></fieldset>
@@ -148,13 +150,14 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 const $=id=>document.getElementById(id),ico=id=>'<svg><use href="#'+id+'"/></svg>',arrow=ico('arrow');
 const colors=['#00766D','#225CC0','#886400','#C04408','#AF245C','#7441B3','#263952'];
 const plans={
+ 'xuchang-plus':{title:'许昌加强版',count:6,start:'2027-01-27',km:853,max:'2小时19分',feature:'西司夜市、鸡冠洞可选、灞陵桥',summary:'开封看演出，洛阳夜游，登山前住栾川。可选的鸡冠洞往返约 11 公里，已留在市内绕行预算中。下山住鲁山，次日经许昌回周口。'},
  xuchang:{title:'许昌',count:6,km:853,max:'2小时19分',feature:'鲁山过夜，许昌散步',summary:'龙门石窟后住栾川，登山后住鲁山。次日分两段开回周口，中间在许昌停 3.5 小时。'},
  zhumadian:{title:'驻马店',count:7,km:983,max:'3小时36分',feature:'洛阳两晚，鸡冠洞、汝南',summary:'登山后住栾川，次日游鸡冠洞。午后开往驻马店，预留 5 小时含休息。'},
  longmen:{title:'龙门石窟',count:5,km:906,max:'3小时14分',feature:'洛阳连住，登山当天往返',summary:'第 2 晚夜游洛阳，老君山当天往返洛阳，第 4 天游龙门石窟后回周口。'},
  cave:{title:'鸡冠洞',count:5,km:825,max:'3小时50分',feature:'栾川过夜，游溶洞',summary:'登山后住栾川。第 4 天上午游鸡冠洞，午后回周口，途中安排两次休息。'}
 };
 const tabs=Object.keys(plans);
-let key,plan,last,five,six,cave,baseDays,days,drives,roads,day=-1;
+let key,plan,last,five,six,enhanced,cave,baseDays,days,drives,roads,day=-1;
 const sevenDays=
 [
  ['午前到周口，下午去开封','广州 → 阜阳 → 周口东 → 开封','自驾约 147 公里 · 预留 2 小时 30 分','住开封',[
@@ -313,7 +316,51 @@ const caveDays=[longmenDays[0],
  ['17:00–18:30','加油还车，住东站附近','按合同补油或补电，核对验车单、押金和费用。挑次日能接送站或打车方便的酒店。']
  ],'今天的车程大多集中在午饭后。遇雨雪、拥堵或体力不足，先取消鸡冠洞，把时间让给返程。当天还车，次日只赶高铁。'],
 longmenDays[4]];
-const daySets={xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
+const enhancedDays=[
+ ['开封城墙与西司夜市',...sixDays[0].slice(1,4),[
+  ...sixDays[0][4].slice(0,-1),
+  ['16:30–17:30','入住，休息一小时','住古城西侧，晚餐步行或打车。'],
+  ['17:30–18:30','大梁门、古城墙','沿城墙外侧走一段，天冷或飞机晚点就直接去吃饭。',['开封大梁门']],
+  ['18:30–20:00','西司夜市','两人分一份炒凉粉、羊肉炕馍，再喝杏仁茶。还有精神就去包公湖散步。',['开封西司夜市','开封包公湖']]
+ ],sixDays[0][5]],
+ ['清明上河园看演出，夜游洛阳',...sixDays[1].slice(1,4),[
+  ['07:30–08:40','早餐、退房，去迎宾门','到园核对当日节目表。下列为参考场次，冬季水上演出可能调整。',['开封清明上河园']],
+  ['08:40–09:25','中华巨马、包公迎宾','迎宾门外广场看展演，09:00 看迎宾，进园后走到虹桥。'],
+  ['09:25–10:00','包公巡视汴河漕运','在虹桥边看一段。想看水战可提前往九龙桥西南侧走。'],
+  ['10:00 / 10:50','东京保卫战、岳飞枪挑小梁王','前一场在九龙桥西南水面，后一场在大宋校场。人多就选一场，早点到观众区。'],
+  ['11:45–13:00','王员外招婿、午饭','在王员外家看互动演出，也可提前吃饭避开高峰。'],
+  ['13:00–15:30','虹桥、宋街、水傀儡','沿河拍照，14:30 可看水傀儡馆演出。15:00 开始离园。'],
+  sixDays[1][4][2],
+  ['18:30–19:30','入住洛龙区，吃晚饭','尝一碗洛阳汤或点两道水席菜。'],
+  ['19:30–21:00','应天门、明堂天堂外景','打车去应天门，沿外围看夜景。到得晚就只看一处，21:30 前回酒店。',['洛阳应天门','洛阳明堂天堂']]
+ ],'参考 2026 年 12 月节目表。出发前看当日公告，优先保留 15:30 离开开封的时间。'],
+ ['龙门石窟，鸡冠洞可选','洛阳 → 龙门石窟 → 栾川 · 鸡冠洞可选','主线约 146 公里 · 鸡冠洞往返另约 11 公里','住栾川',[
+  ['07:00–08:00','喝牛肉汤，退房出发','早餐配烧饼，预留停车、步行时间。',['龙门石窟']],
+  ['08:00–11:30','西山石窟，过桥看全景','宾阳三洞 → 万佛洞 → 莲花洞 → 奉先寺 → 古阳洞。时间够再过伊阙桥，到礼佛台看对岸全景。'],
+  ['11:30–12:30','午餐，查入洞时间','向景区确认最晚入洞时间和当天场次，再决定是否去鸡冠洞。'],
+  ['12:30–15:00','开往栾川','约 141 公里，含途中休息。',['栾川县城']],
+  ['15:00–17:00','可选 · 鸡冠洞','县城往返各留 15–20 分钟。约 15:20 入洞看石笋和石瀑。若到得晚就回酒店，预算中可取消此项。',['栾川鸡冠洞']],
+  ['17:00–19:30','住老君山附近，吃栾川豆腐','检查次日索道公告和道路情况，备好防滑装备，早点休息。']
+ ],'冬季景区公布的营业时间至 17:00，最晚入洞可能更早。仅在时间充足时加游。'],
+ ['老君山赶早，傍晚住鲁山',...sixDays[3].slice(1,4),[
+  ['06:15–07:00','退房，前往一级索道','前晚备好早餐，尽量 06:45 到站排队。索道以当天公告为准。',['老君山游客中心']],
+  ['07:00–07:40','一级索道上山','中灵或云景索道上行到中天门。'],
+  ['07:40–09:30','中天门往上徒步','只走开放步道。遇结冰或排队较久，按现场指引考虑二级索道，预算已预留往返。'],
+  ['09:30–11:30','十里画屏、马鬃岭','按开放路线看峰林，时间不足就缩短步行。'],
+  ['11:30–12:30','金顶、简餐','看金顶道观群，按时下撤，不等亮灯。'],
+  sixDays[3][4][2],sixDays[3][4][3],
+  ['18:00–19:30','鲁山揽锅菜','入住后就近吃一锅肉丸、豆腐和粉条，晚上休息。',['鲁山揽锅菜']]
+ ],sixDays[3][5]],
+ ['许昌灞陵桥，周口还车',...sixDays[4].slice(1,4),[
+  ['08:00–10:00','鲁山出发，去许昌灞陵桥','主线驾驶约 1 小时 23 分，含进城停车共预留两小时。',['许昌灞陵桥景区']],
+  ['10:00–11:30','关羽辞曹处、关帝庙、园林','沿古桥慢慢逛。太冷可改去许昌市博物馆，先查开放时间，预算中把灞陵桥票价改为 0。',['许昌市博物馆']],
+  ['11:30–12:30','午餐','尝尝许昌烩面和腐竹，避开排长队的店。'],
+  ['12:30–13:15','可选 · 西湖公园','临水走一段，停车难就直接回周口。13:30 前出城。',['许昌西湖公园']],
+  ...sixDays[4][4].slice(3)
+ ],sixDays[4][5]],
+ sixDays[5]
+];
+const daySets={'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
 const title=()=>['五','六','七'][plan.count-5]+'日';
 
 const rail='https://www.12306.cn/index/',lj='https://www.laojunshan.cn/nd.jsp?fromColId=2&id=2582';
@@ -337,22 +384,28 @@ function choices(direction){
 }
 const ride=rates.elements;
 function setup(id){
- key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';
+ key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';enhanced=key==='xuchang-plus';
+ $('date').value=plan.start||$('date').defaultValue;
  baseDays=daySets[id];days=baseDays.slice();
- roads=roadSets[id];drives=driveSets[id];
+ roads=roadSets[six?'xuchang':id];drives=driveSets[six?'xuchang':id];
  fields('groupFields',[['people','河南段总人数',2,1,1],['rooms','河南每晚房间数',2,1,1]]);
  $('groupFields').insertAdjacentHTML('beforeend','<label>去程方式<select name="station">'+choices('out')+'</select></label><label>返程方式<select name="back">'+choices('back')+'</select></label>');
  if(six){ride.station.parentElement.hidden=ride.back.parentElement.hidden=true}
  fields('rideFields',[['outPrice','去程总价（含接驳）',five?550:650],['backPrice','返程总价（含接驳）',five?950:650]]);
- const [km,toll,park,taxi]=({xuchang:[940,395,100,150],zhumadian:[1080,450,100,150],longmen:[936,373,60,90],cave:[855,334,60,60]})[key];
+ const [km,toll,park,taxi]=({xuchang:[940,395,100,150],zhumadian:[1080,450,100,150],longmen:[936,373,60,90],cave:[855,334,60,60]})[six?'xuchang':key];
  fields('carFields',[['rent','租车费 / 天',0],['days','用车天数',five?3:last,1,1],['km','总里程（公里）',km],['litres','百公里油耗（升）',7.5],['petrol','92 号油价 / 升',8.02],['toll','全程高速费',toll],['park','停车合计',park],['taxi','市内打车合计',taxi]]);
  const hotels=five?[['zk','周口',220],['ly',cave?'洛阳 × 1 晚':'洛阳 × 2 晚',280],...(cave?[['lc','栾川 × 1 晚',260]]:[])]:[['room','每间每晚均价',260],['solo','阜阳单住 1 晚',260]];
- fields('stayFields',[...hotels,['meals','餐费 / 人 / 天',100]]);
+ fields('stayFields',[...hotels,['meals','餐费 / 人 / 天',100],...(enhanced?[['buffer','节前机动金 · 全团共用',450]]:[])]);
  if(five)ride.zk.parentElement.firstChild.replaceWith(Object.assign(document.createElement('span'),{id:'zkCount'}));
  const tickets=cave?[['other','鸡冠洞',80]]:[['longmen','龙门石窟',90]];
- if(!five)tickets.push(['other',six?'其他门票':'鸡冠洞及南海禅寺',six?0:110]);
+ if(enhanced)tickets.push(['other','灞陵桥',30]);
+ else if(!five)tickets.push(['other',six?'其他门票':'鸡冠洞及南海禅寺',six?0:110]);
  fields('ticketFields',[['kf','清明上河园',120],['lj','老君山门票',100],['lift','一级索道往返',130],...tickets]);
  $('ticketFields').insertAdjacentHTML('beforeend','<label>二级索道<select name="extra"><option value="0">不坐</option><option value="45">上行 45 元</option><option value="40">下行 40 元</option><option value="80">往返 80 元</option></select></label>');
+ if(enhanced){
+  $('ticketFields').insertAdjacentHTML('beforeend','<label>鸡冠洞（可选）<select name="grotto"><option value="80">计入 80 元</option><option value="0">跳过</option></select></label>');
+  ride.extra.querySelector('[value="80"]').defaultSelected=true;
+ }
  if(plan.inputs)for(const [name,value] of Object.entries(plan.inputs))ride[name].value=value;
  $('moneyTitle').textContent=title()+' · '+plan.title+'预算';
  $('moneyOpen').setAttribute('aria-label','查看及调整'+title()+'预算');
@@ -367,6 +420,8 @@ ${link('https://huoche.qunar.com/train/tickets/guangzhoubaiyun-to-zhengzhou/2026
  <p>自驾主线约 ${plan.km} 公里，预算含绕行预计 ${km} 公里。高速预留 ${toll} 元。景点按成人票估算，不含付费演出或冬季装备。</p>
 ${link('https://www.hnls.gov.cn/contents/65415/455803.html','通行费标准')}${link('https://www.756657.com/henan/20261222.html','油价参考')}
 ${link('https://kf.bendibao.com/tour/2026917/24791.shtm','清明上河园票价')}${link('https://www.laojunshan.cn/nd.jsp?id=2592','老君山')}${link('https://www.laojunshan.cn/nd.jsp?id=2500','索道')}${link('https://www.lmsk.cn/','龙门石窟')}`;
+ $('ticketFields').nextElementSibling.textContent=enhanced?'鸡冠洞可在第 3 天或此处跳过。二级索道按往返预留，徒步可选“不坐”。':'清明上河园按日间全价票计。保留一级索道往返，上半程徒步。优惠票可填全员平均票价。';
+ if(enhanced)$('priceLinks').innerHTML+=link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞游览须知')+link('https://xc.bendibao.com/tour/202688/17450.shtm','灞陵桥票价');
  updateDays();price()
 }
 
@@ -435,6 +490,14 @@ function updateFive(){
 function updateDays(){
  if(five){updateFive();return}
  if(six){
+  if(enhanced){
+   const visit=ride.grotto.value!=='0';
+   roads=visit?[...roadSets.xuchang,roadSets.cave[4]]:roadSets.xuchang;
+   drives=visit?[...driveSets.xuchang,[2,'栾川县城 ↔ 鸡冠洞 · 可选',10.8,'往返12分钟','往返 30–40 分钟']]:driveSets.xuchang;
+   days[2]=visit?baseDays[2]:['龙门石窟，下午入住栾川',...sixDays[2].slice(1,4),[
+    ...baseDays[2][4].slice(0,2),...sixDays[2][4].slice(2)
+   ],'已跳过鸡冠洞，可在预算中重新选入。'];
+  }
 $('travelHint').textContent='河南同行住 4 晚，开封、洛阳、栾川、鲁山各一晚。第 5 晚你独住阜阳。前 5 天计餐费。';
 $('rentalHint').textContent='第 1 天在周口东取车，第 5 天还车。车辆免费，油费和高速费另计。';
 $('modeNote').textContent='你一人经阜阳往返，交通预留含接驳。航班、车次与票价待确认。';
@@ -528,7 +591,7 @@ function price(){
  const v=Object.fromEntries([...data].map(([k,n])=>[k,Number(n)])),n=v.people;
  const fuel=v.km*v.litres/100,nights=last-Number(night)-Number(solo||ride.back.value==='dawn');
  const stay=five?v.zk*(nights-2)+v.ly*(cave?1:2)+(cave?v.lc:0):v.room*nights;
- const ticket=v.kf+v.lj+v.lift+v.extra+(cave?0:v.longmen)+(key==='longmen'?0:v.other),mealDays=five?5:last;
+ const ticket=v.kf+v.lj+v.lift+v.extra+(cave?0:v.longmen)+(key==='longmen'?0:v.other)+(enhanced?v.grotto:0),mealDays=five?5:last;
  const rows=[
  ['你的往返交通 · 1 人',v.outPrice+v.backPrice,'#80aecf'],
  ['租车费',v.days*v.rent,'#70c7ae'],
@@ -538,7 +601,8 @@ function price(){
  ...(solo?[['阜阳住宿 · 你单住 1 晚',v.solo,'#e7ae6a']]:[]),
  ['餐饮 · '+mealDays+' 天',n*mealDays*v.meals,'#ad9ad2'],
  ['门票及索道',n*ticket,'#b3c66c'],
- ['停车与市内打车',v.park+v.taxi,'#aebebe']
+ ['停车与市内打车',v.park+v.taxi,'#aebebe'],
+ ...(enhanced?[['节前机动金 · 全团',v.buffer,'#ad8262']]:[])
  ];
  const total=rows.reduce((sum,row)=>sum+Math.round(row[1]),0);
  $('group').textContent='广东往返 1 人 · 河南同行 '+n+' 人 · 合计';
@@ -549,13 +613,14 @@ function price(){
  $('pp').textContent=cash(mine);
  $('others').textContent=n>1?'其余 '+(n-1)+' 人每人约 '+cash(shared/n)+'，不分摊你的个人费用。':'往返和当地费用均由你承担。';
  $('mobileSum').textContent='共 '+cash(total)+' · 你约 '+cash(mine);
- $('reserve').textContent='含约 10% 机动金，全团建议准备  '+cash(Math.ceil(total*1.1/100)*100);
+ $('reserve').textContent=enhanced?'已含全团机动金 '+cash(v.buffer)+'，由同行人均摊。可在下方调整。':'含约 10% 机动金，全团建议准备  '+cash(Math.ceil(total*1.1/100)*100);
  $('items').innerHTML=rows.map(([name,sum,tone])=>'<div class="expense"><span><i style="--tone:'+tone+'"></i>'+name+'</span><b>'+cash(sum)+'</b></div>').join('');
  $('breakbar').innerHTML=rows.filter(row=>Math.round(row[1])>0).map(([,sum,tone])=>'<i style="flex:'+Math.round(sum)+';background:'+tone+'"></i>').join('');
  $('math').textContent='你的往返交通费 '+cash(fare)+(solo?' 和阜阳住宿 '+cash(v.solo):'')+' 单独算。河南段 '+cash(shared)+' 按 '+n+' 人均摊，含每人景点费 '+cash(ticket)+'。河南住宿每间共 '+cash(stay)+'。按 '+v.km+' 公里、每百公里 '+v.litres+' 升，预计用油 '+Number(fuel.toFixed(1))+' 升。各项按整元汇总。';
 }
 rates.oninput=e=>{
  if(['station','back'].includes(e.target.name)){setRide(e.target.name,e.target.value);return}
+ if(e.target.name==='grotto'){const side=document.querySelector('aside'),top=side.scrollTop;updateDays();panel();side.scrollTop=top;paint()}
  price();if(['people','rooms','rent'].includes(e.target.name))panel()
 };
 rates.onreset=()=>setTimeout(()=>{plan.returnFares={};updateDays();price();panel();paint();shareAddress()},0);
@@ -567,7 +632,7 @@ $('jump').onclick=()=>{$('moneyGrid').scrollTop=$('moneyGrid').scrollTop>110?0:$
 
 function address(){
  const q=new URLSearchParams(location.hash.slice(1));
- const id=q.get('route')||'xuchang';
+ const id=q.get('route')||'xuchang-plus';
  if(!tabs.includes(id))throw Error('未知路线');
  const back=q.get('back');
  choose(id,back,false,q.get('out'))
@@ -606,7 +671,7 @@ function compareRow(id,back){
   hotel=' · 酒店 '+(alt?5-Number(v.station==='night')+Number(back==='fy'):c.nights)+' 晚'
  }
  const route=back==='fy'?'阜阳飞广州':back==='air'?'郑州飞广州':modes[back][0];
- return '<button class="option" data-plan="'+id+'" data-back="'+back+'" aria-current="'+active+'"><strong class="optionName">'+p.count+'天 · '+p.title+(id==='zhumadian'?(back==='fy'?'（飞机）':back==='dawn'?'（动卧）':'（其他）'):'')+'<small>'+p.feature+'</small></strong><strong><small>自驾里程</small>'+p.km+' km</strong><strong><small>最长单段</small>'+p.max+'</strong><strong><small>合计</small>'+total+'</strong><strong class="pay"><small>你承担</small>'+mine+'</strong><em>'+(active?'正在查看':'查看 ›')+'</em><span class="description">'+'去程 '+modes[v.station][0]+' · 返程 '+route.replace('返程','')+hotel+' · '+v.people+'人 '+v.rooms+'间房 · '+(Number(v.rent)?'日租 '+cash(v.rent):'免费用车')+'</span></button>'
+ return '<button class="option" data-plan="'+id+'" data-back="'+back+'" aria-current="'+active+'"><strong class="optionName">'+p.count+'天 · '+p.title+(id==='zhumadian'?(back==='fy'?'（飞机）':back==='dawn'?'（动卧）':'（其他）'):'')+'<small>'+(id==='xuchang-plus'&&v.grotto==='0'?'西司夜市、灞陵桥 · 跳过鸡冠洞':p.feature)+'</small></strong><strong><small>自驾里程</small>'+p.km+' km</strong><strong><small>最长单段</small>'+p.max+'</strong><strong><small>合计</small>'+total+'</strong><strong class="pay"><small>你承担</small>'+mine+'</strong><em>'+(active?'正在查看':'查看 ›')+'</em><span class="description">'+'去程 '+modes[v.station][0]+' · 返程 '+route.replace('返程','')+hotel+' · '+v.people+'人 '+v.rooms+'间房 · '+(Number(v.rent)?'日租 '+cash(v.rent):'免费用车')+(id==='xuchang-plus'?' · 已含机动金 '+cash(v.buffer):'')+'</span></button>'
 }
 $('compare').onclick=()=>{
  $('matrix').innerHTML=tabs.map(id=>{
@@ -622,6 +687,10 @@ $('matrix').onclick=e=>{
  $('compareBox').close();choose(button.dataset.plan,button.dataset.back)
 };
 
+function toggleVisit(){
+ ride.grotto.value=ride.grotto.value==='0'?'80':'0';
+ ride.grotto.dispatchEvent(new Event('input',{bubbles:true}))
+}
 function panel(){
  $('dates').textContent=date(ride.station.value==='eve'?-1:0,true).split(' ')[0]+' – '+date(last).split(' ')[0];
  $('days').innerHTML=['总览',...days.map((_,i)=>'D'+(i+1))].map((v,i)=>'<button '+(i?'data-i="'+i+'" style="--c:'+colors[i-1]+'"':'')+' aria-pressed="'+(day===i-1)+'" class="'+(day===i-1?'on':'')+'" onclick="go('+(i-1)+')">'+v+'</button>').join('');
@@ -633,16 +702,18 @@ function panel(){
  $('bothKey').style.cssText='--out:'+colors[0]+';--back:'+colors[back==='fy'?last-1:last];
  const d=days[day];
  $('plan').innerHTML=day===-1?
- '<div class="top"><h2>'+title()+' · '+plan.title+'线</h2><span class="tag">周口东取还车</span></div><p class="summary">'+ride.people.value+' 人 · '+ride.rooms.value+' 间房<i></i>'+(ride.rent.value==='0'?'免费用车':'自驾')+'<i></i>广东往返 1 人</p>'+modePicker()+
+ '<div class="top"><h2>'+title()+' · '+plan.title+(enhanced?'':'线')+'</h2><span class="tag">周口东取还车</span></div><p class="summary">'+ride.people.value+' 人 · '+ride.rooms.value+' 间房<i></i>'+(ride.rent.value==='0'?'免费用车':'自驾')+'<i></i>广东往返 1 人</p>'+modePicker()+
  days.map(([name,route,km,hotel],i)=>'<button class="day '+(i===(five?2:3)?'feature':'')+'" style="--c:'+colors[i]+'" onclick="go('+i+')"><span class="mark"><b>D'+(i+1)+'</b><small>'+date(i).split(' ')[1]+'</small></span><div><h3>'+name+'</h3><p>'+route+'</p><p>'+km.split(' · ')[0]+' · '+hotel+'</p></div>'+arrow+'</button>').join('')+
  '<div class="note"><strong>自驾约 '+plan.km+' 公里 · 最长一段 '+plan.max+'</strong>'+plan.summary+(out==='eve'?' 前晚出发，跨 '+(plan.count+1)+' 个自然日。':'')+' 航班和车次为参考。</div>':
  '<div style="--c:'+colors[day]+'"><div class="top"><button class="back" onclick="go(-1)">'+arrow+title()+'总览</button><span class="tag">'+d[3]+'</span></div><p class="kicker">DAY 0'+(day+1)+'　/　'+date(day,true)+'</p><h2>'+d[0]+'</h2><p class="summary">'+d[2]+'</p>'+([0,1,last-1,last].includes(day)?modePicker():'')+'<div>'+
  d[4].map(([t,h,p,points])=>'<div class="line"><i class="dot"></i><div><time>'+t+'</time><b>'+h+'</b><p>'+p+'</p>'+(points?points.map(poi).join(''):'')+'</div></div>').join('')+'</div>'+
  (day===(five?2:3)?'<button class="mount launch">'+ico('mt')+'打开老君山三条登顶路线</button>':[0,last-1,last].includes(day)&&!(key==='longmen'&&day===3)?link(rail,'铁路 12306 查票')+(['air','fy'].includes((day===0?ride.station:ride.back).value)?'　'+link('https://www.csair.com/','南航查票'):''):day===1?link('https://www.qmsyun.com/Mobile_page/o_program.php','查看清明上河园当天节目表'):(key==='longmen'&&day===3||!five&&day===2)?link('https://www.lmsk.cn/','龙门石窟开放时间与预约')+(five?link(rail,'铁路 12306 查票'):''):'')+
- '<div class="note">'+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
+ (enhanced&&day===2?link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞游览须知')+'<button class="visit" onclick="toggleVisit()">'+(ride.grotto.value==='0'?'加入鸡冠洞':'跳过鸡冠洞')+' · '+(ride.grotto.value==='0'?'+':'−')+cash(80*Number(ride.people.value))+'</button>':'')+
+ (enhanced&&day===4?link('https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html','灞陵桥景区介绍'):'')+
+ '<div class="note">'+(enhanced&&day===3&&date(3,true).startsWith('2027.1.30 ')?'周六遇北方小年，预留排队时间。':'')+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
  document.querySelector('aside').scrollTop=0;
 }
-$('date').onchange=()=>{if($('date').value){updateDays();panel();paint()}else $('date').value=$('date').defaultValue};
+$('date').onchange=()=>{if($('date').value){plan.start=$('date').value;updateDays();panel();paint()}else $('date').value=plan.start||$('date').defaultValue};
 function notes(title,html){$('nt').textContent=title;$('content').innerHTML=html;$('notes').showModal()}
 $('guide').onclick=()=>notes('出行清单',`
 <h3>按出发日期倒推</h3>
@@ -719,7 +790,7 @@ cave:[
 ]
 };
 if(!gl){
- setup('xuchang');panel();
+ setup('xuchang-plus');panel();
  throw Error('三维地图需 WebGL 2，请在支持硬件加速的浏览器中打开。')
 }
 const pr=gl.createProgram();
@@ -895,7 +966,7 @@ function draw(){
   if(x<-5||x>w+5||y<0||y>h)return;
   const compact=small||w<730,fs=compact?12:15,ht=compact?25:sub?49:32;
   if(day<0&&!compact){
-   const daysHere=pt===stat?'D1 / D'+last:pt===luo?'D2 / D3':pt===fuyang&&fy&&viaFy?'D1 / D'+last+' / D'+(last+1):pt===railPath[0]?'D1 / D'+(last+1):'D'+(id+1);
+   const daysHere=enhanced&&pt===roads[0].at(-1)?'D1 / D2':pt===stat?'D1 / D'+last:pt===luo?'D2 / D3':pt===fuyang&&fy&&viaFy?'D1 / D'+last+' / D'+(last+1):pt===railPath[0]?'D1 / D'+(last+1):'D'+(id+1);
    sub=daysHere+' · '+sub;
   }
   ctx.font='11px -apple-system,"PingFang SC",sans-serif';
@@ -919,13 +990,14 @@ function draw(){
  const tight=small||w<730;
  if(six){
  if(day<=0||day===4)label(stat,'周口东站',day===4?'还车 · 乘高铁':day===0?'会合 · 取车':'取车 · 还车',day<0?0:day,tight?32:58,tight?-29:-46);
- if(day<=0||day===1)label(roads[0].at(-1),day===1?'清明上河园':'开封','清明上河园',day===0?0:1,tight?30:61,tight?-30:-47);
+ if(day<=0||day===1)label(roads[0].at(-1),day===1?'清明上河园':enhanced&&day===0?'开封 · 西司夜市':'开封',enhanced&&day!==1?'西司夜市 · 清明上河园':'清明上河园',day===0?0:1,tight?30:61,tight?-30:-47);
  if(day<0||day===1||day===2)label(luo,'洛阳','应天门夜游',day===2?2:1,tight?-25:-48,tight?-34:-53);
  if(day<0||day===2)label(longmen,'龙门石窟','上午游览',2,tight?37:63,tight?22:35);
+ if(enhanced&&ride.grotto.value!=='0'&&(day===2||day<0))label(roads.at(-1).at(-1),'鸡冠洞','可选 · 县城往返',2,tight?-31:-58,day===2?(tight?32:50):(tight?-31:-48));
  if(day===2||day===3)label(roads[3].at(-1),'栾川县城','住山下',day,tight?-27:-54,tight?-36:-47);
  if(day<0||day===3)label(mount,'老君山','提早登山',3,tight?1:20,tight?32:55);
  if(day<0||day===3||day===4)label(roads[5].at(-1),'鲁山','县城过夜',day===4?4:3,tight?1:12,tight?36:55);
- if(day<0||day===4)label(roads[6].at(-1),'许昌','护城河散步',4,tight?5:-4,tight?-28:-39);
+ if(day<0||day===4)label(roads[6].at(-1),enhanced&&day===4?'许昌 · 灞陵桥':'许昌',enhanced?'灞陵桥 · 关帝庙':'护城河散步',4,tight?5:-4,tight?-28:-39);
  }else if(five){
   if(day!==2)label(stat,'周口东站','取车 · 还车',day<0?0:day,tight?27:53,tight?-27:-43);
   if(day<0||day===1||day===2||day===3&&!cave)label(luo,'洛阳',cave?'洛龙区住宿':'洛龙区连住两晚',day<0?1:day,tight?-32:-55,tight?-34:-55);
