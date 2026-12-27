@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#1e382f;font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--muted:#687770;--ink:#164e42;--rule:#e3e6dc;--paper:#fffef9;--rust:#be4e2f}button,input{color:inherit;font:inherit}button{background:none;border:0;padding:0;cursor:pointer}button:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible{outline:3px solid #df8f39}a{color:#136354;text-underline-offset:3px}h1,h2,h3,p{margin:0}header,.row,nav,.brand,.stamp,.date,.tab,.tool,.day,.top,.mark,.actions,.legend,.summary,.back,.line,.launch,.close,.step{display:flex;align-items:center}header{height:82px;background:var(--paper);padding:0 30px;justify-content:space-between;border-bottom:1px solid #dedfd5;position:relative;z-index:2}.brand{gap:13px}.stamp{width:43px;height:45px;border-radius:9px;background:var(--rust);color:#fff6df;justify-content:center;font:700 28px "Songti SC",serif;box-shadow:inset 0 0 0 3px var(--rust),inset 0 0 0 4px #f7c4a5;transform:rotate(-3deg)}h1{font:800 25px/1.3 "Songti SC",serif;letter-spacing:1px}.brand p{font-size:11px;color:var(--muted);letter-spacing:1.6px}nav{gap:10px}nav button,.date,.tool{border-radius:10px;padding:10px 15px;font-weight:550;font-size:13px;background:#f2f3ec;position:relative;gap:7px;display:flex;align-items:center;white-space:nowrap}nav .mount,.launch{background:var(--ink);color:#fff}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.date input::-webkit-calendar-picker-indicator{width:100%;height:100%;position:absolute;inset:0;cursor:pointer}
 main{display:grid;grid-template-columns:clamp(354px,31%,447px) 1fr;height:calc(100dvh - 82px)}aside{background:var(--paper);box-shadow:4px 0 20px #203c3010;overflow:auto;position:relative;z-index:1;scrollbar-width:thin}#plan{padding:26px 24px 25px}.top{justify-content:space-between;gap:8px}h2{font-size:23px;letter-spacing:-.5px}.tag{background:#f8ead8;color:#975620;border-radius:6px;font-size:12px;padding:4px 9px;font-weight:600}.summary{gap:9px;color:var(--muted);font-size:13px;margin:6px 0 20px}.summary i{width:3px;height:3px;border-radius:50%;background:#87958a}
 .day{width:100%;text-align:left;border:1px solid var(--rule);border-radius:14px;background:#fff;gap:13px;padding:15px 12px;margin:10px 0;position:relative;transition:.18s}.day:hover{box-shadow:0 3px 13px #35534012;border-color:var(--c);filter:none;transform:translateX(2px)}.day.feature{background:#fff8ee;border-color:#efd6b6}.mark{flex-direction:column;gap:4px;flex-shrink:0;width:49px}.mark b{display:block;color:white;background:var(--c);border-radius:9px;text-align:center;width:39px;line-height:34px;font-size:17px;font-family:ui-rounded,sans-serif}.mark small{font-size:11px;color:#596d62}.day h3{font-size:16px;line-height:1.45}.day p{font-size:12px;color:#62736a;margin-top:4px;line-height:1.5}.day>svg{margin-left:auto;width:15px;flex-shrink:0;color:#859189}.note{font-size:13px;color:#546b5c;background:#eff3e9;border-radius:12px;padding:14px 16px;line-height:1.8;margin-top:18px}.note strong{display:block;color:var(--ink);margin-bottom:3px}.back{font-weight:550;font-size:13px;gap:4px;color:#506e60}.back svg{transform:rotate(180deg)}.kicker{color:var(--c);font-size:13px;font-weight:bold;letter-spacing:1px;margin:20px 0 4px}.line{align-items:flex-start;gap:12px;position:relative;padding:0 0 20px}.line:before{content:"";width:1px;position:absolute;left:6px;top:13px;bottom:-7px;background:#dce5db}.line:last-child:before{display:none}.dot{flex:0 0 13px;height:13px;border-radius:50%;border:3px solid var(--c);background:white;margin-top:6px;z-index:1}.line b{font-size:15px}.line time{font-weight:600;color:var(--c);font-size:13px;margin-right:9px;white-space:nowrap}.line p,dialog p,dialog li{font-size:13px;color:#52695d;line-height:1.8;margin-top:4px}.line a{font-size:12px;display:inline-block;margin:5px 10px 0 0}.launch{padding:11px 15px;justify-content:center;gap:8px;border-radius:10px;width:100%}.step{margin-top:20px;justify-content:space-between;gap:10px}.step button{background:#f1f3ec;border-radius:9px;padding:10px 13px;font-size:13px;flex:1}.step button:disabled{opacity:.35;cursor:auto}
-#view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 54% 40%,#fbfaf0 10%,#eeefe5 67%,#dce5dc);isolation:isolate}#view:before{content:'';position:absolute;inset:0;background:linear-gradient(#4765520a 1px,transparent 1px),linear-gradient(90deg,#4765520a 1px,transparent 1px);background-size:42px 42px}canvas{position:absolute;inset:0;width:100%;height:100%}#land{filter:drop-shadow(0 15px 13px #284b3726)}#route{touch-action:none;cursor:grab}#route:active{cursor:grabbing}.float{position:absolute;box-shadow:0 2px 4px #1833260d,0 5px 23px #17341f10;background:#fffef9f7;border:1px solid #ffffff;border-radius:12px}.actions{left:22px;top:20px;padding:4px;gap:2px}.actions button{font-weight:600;font-size:13px;min-width:44px;padding:7px 10px;border-radius:8px}.actions .on{background:var(--ink);color:white}.actions .on[data-i]{background:var(--c)}.tool{right:22px;top:20px}.tools{right:22px;bottom:68px;padding:4px}.tools button{display:block;width:38px;height:39px;font-size:22px}.tools button+button{border-top:1px solid var(--rule)}.tools button:first-child{font-size:10px;font-weight:600}.tools svg{display:block;margin:auto;height:18px}.legend{bottom:20px;left:22px;gap:16px;padding:11px 16px;font-size:12px;font-weight:500}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:20px;border-top:3px solid var(--c);border-radius:3px}.credit{position:absolute;right:21px;bottom:20px;font-size:11px;color:#56695e;text-decoration:underline;text-underline-offset:3px}.help{position:absolute;top:79px;left:25px;font-size:12px;color:#657569;pointer-events:none}
+#view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 54% 40%,#fbfaf0 10%,#eeefe5 67%,#dce5dc);isolation:isolate}#view:before{content:'';position:absolute;inset:0;background:linear-gradient(#4765520a 1px,transparent 1px),linear-gradient(90deg,#4765520a 1px,transparent 1px);background-size:42px 42px}canvas{position:absolute;inset:0;width:100%;height:100%}#land{filter:drop-shadow(0 15px 13px #284b3726)}#route{touch-action:none;cursor:grab}#route:active{cursor:grabbing}.float{position:absolute;box-shadow:0 2px 4px #1833260d,0 5px 23px #17341f10;background:#fffef9f7;border:1px solid #ffffff;border-radius:12px}.actions{left:22px;top:20px;padding:4px;gap:2px}.actions button{font-weight:600;font-size:13px;min-width:44px;padding:7px 10px;border-radius:8px}.actions [data-i]:not(.on){color:var(--c);background:color-mix(in srgb,var(--c) 9%,white);box-shadow:inset 0 -3px var(--c)}.actions .on{background:var(--ink);color:white}.actions .on[data-i]{background:var(--c)}.tool{right:22px;top:20px}.tools{right:22px;bottom:68px;padding:4px}.tools button{display:block;width:38px;height:39px;font-size:22px}.tools button+button{border-top:1px solid var(--rule)}.tools button:first-child{font-size:10px;font-weight:600}.tools svg{display:block;margin:auto;height:18px}.legend{bottom:20px;left:22px;gap:16px;padding:11px 16px;font-size:12px;font-weight:500}.legend span{display:flex;align-items:center;gap:5px}.legend [hidden]{display:none}.legend i{display:inline-block;width:20px;border-top:3px solid var(--ink);border-radius:3px}.legend .dash{border-top-style:dashed}.legend .both{width:22px;border:0;height:3px;background:linear-gradient(to right,var(--out) 42%,transparent 42% 58%,var(--back) 58%)}.credit{position:absolute;right:21px;bottom:20px;font-size:11px;color:#56695e;text-decoration:underline;text-underline-offset:3px}.help{position:absolute;top:79px;left:25px;font-size:12px;color:#657569;pointer-events:none}
 dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:min(530px,94vw);max-height:88dvh;box-shadow:0 15px 90px #1d30264a;padding:26px;scrollbar-width:thin}dialog::backdrop{background:#0e211f77;backdrop-filter:blur(3px)}.close{background:#edf1eb;height:32px;width:32px;justify-content:center;border-radius:50%;font-size:22px}dialog h3{font-size:16px;margin-top:19px}dialog li{margin-bottom:7px}dialog ul{padding-left:20px}dialog a{display:inline-block;margin:3px 12px 3px 0}dialog small{color:var(--muted);font-size:11px}#detail{padding:0;width:96vw;max-width:96vw;height:94dvh;max-height:94dvh;overflow:hidden}#detail .top{height:48px;padding:0 15px}iframe{display:block;height:calc(100% - 48px);width:100%;border:0}.cost{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cost p{background:#f1f3ec;padding:12px;border-radius:10px}.cost strong{display:block;color:var(--ink);font-size:18px}
 @media(min-width:901px) and (max-height:810px){#plan{padding:17px 20px}.day{padding:10px 11px;margin:8px 0}.summary{margin-bottom:11px}.note{margin-top:12px;padding:10px 14px}.day h3{font-size:15px}}
 @media(max-width:1050px){.credit{bottom:6px}.legend{bottom:29px;left:13px;gap:10px;padding:9px 11px}.actions{left:12px}.actions button{min-width:36px;padding:7px}.tool{right:12px}.tools{right:12px}.help{left:16px}}
@@ -89,7 +89,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <button class="tool float" id="flat"><svg><use href="#layers"/></svg><span>俯视图</span></button>
 <div class="help">悬停虚线看往返时间，实线看车程 · 拖动旋转 · 滚轮缩放 · Shift 拖动平移</div>
 <div class="tools float"><button id="north" title="正北朝上">N<svg id="needle" viewBox="0 0 20 20"><path d="M10 1 17 18 10 14 3 18Z" fill="#b45031" stroke="none"/></svg></button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg></button></div>
-<div class="legend float"><span><i style="--c:#355f79;border-top-style:dashed"></i><span id="pathType">高铁</span></span><span><i style="--c:#087c83"></i>周口至洛阳</span><span><i style="--c:#e46025"></i>老君山</span><span><i style="--c:#aa415f"></i>驻马店</span><span><i style="--c:#8753ab"></i>回周口</span></div>
+<div class="legend float"><span id="driveKey"><i></i>自驾</span><span id="railKey"><i class="dash"></i><span id="pathType"></span></span><span id="bothKey"><i class="both"></i>往返重合</span></div>
 <button id="source" class="credit">地图说明与来源</button>
 </section></main>
 <dialog id="money" aria-labelledby="moneyTitle">
@@ -117,7 +117,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <script>
 'use strict';
 const $=id=>document.getElementById(id),ico=id=>'<svg><use href="#'+id+'"/></svg>',arrow=ico('arrow');
-const colors=['#087c83','#087c83','#087c83','#e46025','#aa415f','#8753ab','#355f79'];
+const colors=['#00766D','#225CC0','#886400','#C04408','#AF245C','#7441B3','#263952'];
 const days=[
  ['午前到周口，下午去开封','广州 → 阜阳 → 周口东 → 开封','自驾约 147 公里 · 预留 2 小时 30 分','住开封',[
   ['04:00–05:00','广州东站一带出发','打车去广州白云机场，按机票核对航站楼，预留值机和安检时间。'],
@@ -261,7 +261,6 @@ function updateDays(){
  $('rentalHint').textContent=(night?'第 2 天':'第 1 天')+'取车，第 6 天周口东还车。默认免费，按约 983 公里主线另留市内绕行里程。';
  $('modeNote').textContent=(out==='fy'?'去程含机票和阜阳换乘。':'')+(back==='fy'?'返程含周口东至阜阳西、去机场的接驳及机票。阜阳单住一晚另列。':'')+(dawn?'返程含周口东至郑州东及夜班卧铺。':'')+'只计你一人，票价可改，广东端接送另计。';
  ride.solo.disabled=ride.solo.parentElement.hidden=back!=='fy';
- $('pathType').textContent=[out,back].some(k=>k==='air'||k==='fy')?'空铁':'铁路';
 }
 function modePicker(){
  return '<div class="picker">'+[['station','去程','out'],['back','返程','back']].map(([field,title,dir])=>'<label>'+title+'<select aria-label="'+title+'交通" onchange="setRide(\''+field+'\',this.value)">'+choices(dir).replace('value="'+ride[field].value+'"','selected value="'+ride[field].value+'"')+'</select></label>').join('')+'</div>';
@@ -333,7 +332,13 @@ updateDays();price();
 let day=-1;
 function panel(){
  $('dates').textContent=date(ride.station.value==='eve'?-1:0,true).split(' ')[0]+' – '+date(6).split(' ')[0];
- $('days').innerHTML=['总览','D1','D2','D3','D4','D5','D6','D7'].map((v,i)=>'<button '+(i?'data-i="'+i+'"':'')+' style="--c:'+colors[i-1]+'" class="'+(day===i-1?'on':'')+'" onclick="go('+(i-1)+')">'+v+'</button>').join('');
+ $('days').innerHTML=['总览','D1','D2','D3','D4','D5','D6','D7'].map((v,i)=>'<button '+(i?'data-i="'+i+'" style="--c:'+colors[i-1]+'"':'')+' aria-pressed="'+(day===i-1)+'" class="'+(day===i-1?'on':'')+'" onclick="go('+(i-1)+')">'+v+'</button>').join('');
+ const out=ride.station.value,back=ride.back.value;
+ $('driveKey').hidden=day===6||day===0&&out!=='fy';
+ $('railKey').hidden=day>0&&day<5||day===5&&back!=='fy';
+ $('pathType').textContent=day===5?'高铁':day===6&&back==='fy'?'航班':(day<0?[out,back]:[day===0?out:back]).some(k=>k==='air'||k==='fy')?'空铁':'铁路';
+ $('bothKey').hidden=day>=0||!(out===back||['gz','hm','eve'].includes(out)&&['gz','hm','dawn'].includes(back));
+ $('bothKey').style.cssText='--out:'+colors[0]+';--back:'+colors[back==='fy'?5:6];
  const d=days[day];
  $('plan').innerHTML=day===-1?
  '<div class="top"><h2>河南七日游</h2><span class="tag">周口东取还车</span></div><p class="summary">'+ride.people.value+' 人 · '+ride.rooms.value+' 间房<i></i>'+(ride.rent.value==='0'?'免费用车':'自驾')+'<i></i>广东往返 1 人</p>'+modePicker()+
@@ -359,7 +364,7 @@ ${ride.back.value==='fy'?'<li><b>'+date(5,true)+'</b>　周口东到阜阳西，
 <h3>冬季出发前</h3><p>身份证、驾驶证、保暖中层、防风外套、帽子手套、防滑鞋、适用的防滑装备、充电宝和热水。出发前一天及当天早上查河南高速路况和老君山公告。遇封闭不进山，必要时调整返程票。</p>
 <p>${link(rail,'铁路 12306')}${link(lj,'老君山入园须知')}${link('https://www.qmsyun.com/Mobile_page/o_program.php','清明上河园节目表')}${link('https://www.lmsk.cn/','龙门石窟')}</p>`);
 $('source').onclick=()=>notes('地图说明与来源',`
-<p>本图为河南旅行规划示意。地形为真实高程数据，竖向放大便于看清山脉。景点按区域标注，部分靠近的地点合并显示。虚线按所选交通方式示意广东往返周口的方向，不代表真实航路或铁路轨迹。悬停或轻点虚线查看时刻，D1 查看去程，D6、D7 查看经阜阳返程的分段安排。跨日车次按上车日购票，时间为参考，以 12306 为准。</p>
+<p>本图为河南旅行规划示意。地形为真实高程数据，竖向放大便于看清山脉。景点按区域标注，部分靠近的地点合并显示。颜色与顶部 D1–D7 日期按钮对应。实线为自驾，双色虚线表示往返重合，点日期可单独查看当天路线。虚线按所选交通方式示意广东往返周口的方向，不代表真实航路或铁路轨迹。悬停或轻点虚线查看时刻，D1 查看去程，D6、D7 查看经阜阳返程的分段安排。跨日车次按上车日购票，时间为参考，以 12306 为准。</p>
 <p>自驾主线约 983 公里，按周口东、开封、洛阳、栾川、驻马店、汝南、周口东依次估算。景区、酒店与湖岸仅标大致区域，未计夜游打车。时间按公开路网估算，不含实时路况。请以实际停车场和开放入口导航。</p>
 <h3>预订与游览</h3>
 <p>${link('https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0','铁路预售规则')}${link('https://train.qunar.com/train/tickets/guangzhoubaiyun-to-zhoukou/2026-12-22','去程历史参考')}${link('https://huoche.qunar.com/train/tickets/zhoukou-to-guangzhounan/2026-12-22','回程历史参考')}${link('https://www.qmsyun.com/Mobile_page/o_program.php','清明上河园节目表')}${link('https://kf.bendibao.com/tour/2026917/24791.shtm','清明上河园票价')}${link('https://www.laojunshan.cn/nd.jsp?id=2489','老君山冬游')}${link('https://www.laojunshan.cn/nd.jsp?id=2592','老君山门票')}${link(lj,'入园须知')}${link('https://www.lmsk.cn/','龙门石窟开放时间及票价')}</p>
@@ -441,14 +446,13 @@ const drives=[
 ];
 const roadTip=$('roadTip'),roadPin=$('roadPin');
 let screenRoads=[],railTips=[],activeRoad=-1;
-function travelTip(mode,back){
- const title=back?'返程':'去程',start=back?(mode==='dawn'||mode==='fy'&&day!==6?5:6):(mode==='eve'?-1:0);
+function travelTip(mode,back,id){
+ const title=back?'返程':'去程',start=back?(mode==='dawn'||mode==='fy'&&id===5?5:6):(mode==='eve'?-1:0);
  const when=date(start).split(' ')[0];
  let info;
  if(mode==='fy')info=back?
-  day===5?['43分钟','周口东 18:06 → 18:49 阜阳西 · G3191','住阜阳西站附近，次晨去机场','仅本人乘车，次日航班见 D7']:
-  day===6?['2小时25分','阜阳 09:50 → 12:15 广州白云 · CZ3932','07:15 从酒店打车，计划 07:50 到机场','前晚从周口东到阜阳西']:
-  ['在途 3小时08分','周口东 18:06 → 18:49 阜阳西 · G3191','次日阜阳 09:50 → 12:15 广州 · CZ3932','列车 43分 ＋ 飞行 2小时25分，另在阜阳过夜']:
+  id===5?['43分钟','周口东 18:06 → 18:49 阜阳西 · G3191','住阜阳西站附近，次晨去机场','仅本人乘车，次日航班见 D7']:
+  ['2小时25分','阜阳 09:50 → 12:15 广州白云 · CZ3932','07:15 从酒店打车，计划 07:50 到机场','前晚到阜阳，返程车程和飞行共 3小时08分']:
   ['4小时35分','广州 07:00 → 09:05 阜阳 · CZ3931','阜阳西 10:48 → 11:35 周口东 · T2806','飞行 2小时05分 ＋ 转站 1小时43分 ＋ 铁路 47分'];
  if(mode==='eve')info=['18小时36分','广州白云 20:43 → 次日 12:50 郑州 · D130','郑州 13:57 → 15:19 周口东 · T3207','16小时07分 ＋ 换乘 1小时07分 ＋ 1小时22分'];
  if(mode==='dawn')info=['10小时06分','周口东 20:44 → 21:37 郑州东 · G1502','郑州东 23:25 → 次日 06:50 广州南 · K927','53分 ＋ 换乘 1小时48分 ＋ 7小时25分'];
@@ -459,7 +463,7 @@ function travelTip(mode,back){
   info=[route[2],route[1],'郑州东同站换乘，预留 45–60 分钟','按实际车次购票，含换乘预估'];
  }
  const [duration,first,second,note]=info;
- return '<section><b>'+title+' · '+duration+'<span>'+when+' 出发</span></b>'+first+'<br>'+second+'<small>'+note+'</small></section>';
+ return '<section><b style="color:'+colors[id]+'">D'+(id+1)+' '+title+' · '+duration+'<span>'+when+' 出发</span></b>'+first+'<br>'+second+'<small>'+note+'</small></section>';
 }
 function clearRoad(){
  roadTip.hidden=roadPin.hidden=true;
@@ -483,9 +487,9 @@ function inspectRoad(x,y,radius){
    const [id,name,km,time,planned]=drives[leg];
    roadTip.innerHTML='<b>D'+(id+1)+'　'+name+'</b>开车约 <strong>'+time+'</strong> · '+km+' 公里<small>行程预留 '+planned+' · 非实时路况</small>';
   }else{
-   roadTip.innerHTML=railTips[leg-drives.length]+'<small>参考时刻 · 开行和余票以 12306 或航司为准</small>';
+   roadTip.innerHTML=railTips[leg-drives.length].html+'<small>参考时刻 · 开行和余票以 12306 或航司为准</small>';
   }
-  const tone=colors[leg<drives.length?drives[leg][0]:6];
+  const tone=colors[leg<drives.length?drives[leg][0]:railTips[leg-drives.length].id];
   for(const el of [roadTip,roadPin]){el.style.setProperty('--tone',tone);el.hidden=false}
  }
  roadPin.style.left=px+'px';roadPin.style.top=py+'px';
@@ -513,35 +517,46 @@ function draw(){
  ctx.textBaseline='middle';ctx.textAlign='center';ctx.lineJoin=ctx.lineCap='round';
  const blocks=[];
  function free(x,y,a,b){return !blocks.some(([u,v,g,h])=>x<u+g+4&&x+a+4>u&&y<v+h+3&&y+b+3>v)}
- function stroke(path,color,width,dashed){
-  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dashed?[6,7]:[]);ctx.beginPath();path.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();ctx.setLineDash([])
+ function stroke(path,color,width,dashed,second){
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dashed?[6,8]:[]);ctx.beginPath();path.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();
+  if(second){ctx.strokeStyle=second;ctx.setLineDash([6,22]);ctx.lineDashOffset=-14;ctx.stroke();ctx.lineDashOffset=0}
+  ctx.setLineDash([])
  }
  const legs=day>=5?[ride.back.value]:day===0?[ride.station.value]:[ride.station.value,ride.back.value];
  const fuyang=[793.5,494.5],airport=[104,-222],stationOld=[406,189],hasRail=legs.includes('gz')||legs.includes('dawn')||legs.includes('hm'),hasAir=legs.includes('air'),hasNight=legs.includes('night');
- const intercity=[];
- railTips=[];
+ const intercity=new Map();
  if(train||day<0){
   const paths={
-   fy:[railPath[0],[566,851],fuyang,[690,397],[553,284],stat],
+   flight:[railPath[0],[566,851],fuyang],transfer:[fuyang,[690,397],[553,284],stat],
    rail:!hasRail&&legs.includes('eve')?[...railPath.slice(0,4),cities['郑州'],...railPath.slice(5)]:railPath,
    air:[railPath[0],[12,735],[-9,416],[15,65],airport,[111,-191],[250,-55],stat],
    night:[railPath[0],[115,660],cities['驻马店'],cities['漯河'],stationOld,stat]
   };
-  if(day===5)paths.fy=paths.fy.slice(2);
-  if(day===6)paths.fy=paths.fy.slice(0,3);
+  // 阜阳两段去程同日，返程分别在第 6、7 天。重合线交替着色，共用悬停区域。
   legs.forEach((mode,i)=>{
-   const path=mode==='fy'?paths.fy:mode==='air'?paths.air:mode==='night'?paths.night:paths.rail;
-   const tip=travelTip(mode,day>=5||i===1);
-   const k=intercity.indexOf(path);
-   if(k>=0){railTips[k]+=tip;return}
-   intercity.push(path);screenRoads.push(path.map(project));railTips.push(tip);
+   const back=day>=5||i===1;
+   function add(path,id){
+    const html=travelTip(mode,back,id),entry=intercity.get(path);
+    if(entry){entry.second=colors[id];entry.html+=html}
+    else intercity.set(path,{id,html})
+   }
+   if(mode==='fy'){
+    if(day!==5)add(paths.flight,back?6:0);
+    if(day!==6)add(paths.transfer,back?5:0);
+   }else add(mode==='air'?paths.air:mode==='night'?paths.night:paths.rail,back?6:0)
   });
  }
- const segments=[...intercity.map(path=>[path,6,true]),...roads.map((path,k)=>[path,drives[k][0],false])];
- for(const [path,id,rail] of segments){
+ railTips=[...intercity.values()];
+ const segments=[];
+ for(const [path,entry] of intercity){
+  screenRoads.push(path.map(project));
+  segments.push([path,entry.id,true,entry.second])
+ }
+ roads.forEach((path,k)=>segments.push([path,drives[k][0],false]));
+ for(const [path,id,rail,second] of segments){
   if(!rail&&day!==-1&&id!==day)continue;
   const width=small?2.7:4.5;
-  stroke(path,'#fffef3',width+(small?2:3),rail);stroke(path,colors[id],width,rail);
+  stroke(path,'#fffef3',width+(small?2:3),rail);stroke(path,colors[id],width,rail,second);
   if(!rail&&(path.length>20||day===2)){
    const i=Math.floor(path.length*.52),a=project(path[i-2]),b=project(path[i+2]),[x,y]=project(path[i]);
    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,5);ctx.lineTo(-3,0);ctx.lineTo(-5,-5);ctx.closePath();ctx.strokeStyle='white';ctx.lineWidth=1.4;ctx.stroke();ctx.fillStyle=colors[id];ctx.fill();ctx.restore()
@@ -551,10 +566,20 @@ function draw(){
   const [x,y]=project(pt),color=colors[id];
   if(x<-5||x>w+5||y<0||y>h)return;
   const compact=small||w<730,fs=compact?12:15,ht=compact?25:sub?49:32;
+  if(day<0&&!compact){
+   const daysHere=pt===stat?'D1 / D6':pt===luo?'D2 / D3':pt===fuyang&&fy&&viaFy?'D1 / D6 / D7':pt===railPath[0]?'D1 / D7':'D'+(id+1);
+   sub=daysHere+' · '+sub;
+  }
+  ctx.font='11px -apple-system,"PingFang SC",sans-serif';
+  const subWidth=compact?0:ctx.measureText(sub).width+20;
   ctx.font='bold '+fs+'px -apple-system,"PingFang SC",sans-serif';
-  const len=Math.max(ctx.measureText(name).width+22,compact?0:sub.length*11+20);
+  const len=Math.max(ctx.measureText(name).width+22,subWidth);
   let left=Math.max(5,Math.min(w-len-5,x+offX-len/2)),top=Math.max(54,Math.min(h-ht-52,y+offY-ht/2));
-  if(!free(left,top,len,ht))top+=offY>0?ht+5:-ht-5;
+  if(!free(left,top,len,ht)){
+   const below=top+ht+5,above=top-ht-5;
+   if(offY>0&&below+ht<=h-42)top=below;
+   else if(above>=48)top=above;
+  }
   blocks.push([left,top,len,ht]);hit.push([left,top,len,ht,id]);
   ctx.strokeStyle='white';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(left+len/2,top+ht/2);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.stroke();
   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,compact?4.5:6,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke();
@@ -579,12 +604,12 @@ function draw(){
  if(day<0||day===5)label(roads[9].at(-1),day<0?'汝南':'南海禅寺',day<0?'禅寺 · 宿鸭湖':'汝南 · 上午',5,tight?33:59,tight?33:51);
  if(day===5)label(roads[10].at(-1),'宿鸭湖','午后观鸟',5,tight?-32:-64,tight?-38:-57);
  if(train||day<0){
-  if(legs.includes('fy'))label(fuyang,'阜阳',day<0&&fy&&viaFy?'机场 ⇄ 阜阳西':day===5?'阜阳西 · 住一晚':day===6?'阜阳机场':fy?'机场 → 阜阳西':'阜阳西 → 机场',day>=5||!fy?6:0,tight?14:34,tight?-28:-50);
+  if(legs.includes('fy'))label(fuyang,'阜阳',day<0&&fy&&viaFy?'机场 ⇄ 阜阳西':day===5?'阜阳西 · 住一晚':day===6?'阜阳机场':fy?'机场 → 阜阳西':'阜阳西 → 机场',day>=5?day:day<0&&viaFy?5:0,tight?14:34,tight?-28:-50);
   if(hasNight)label(stationOld,'周口站','卧铺下车',0,tight?15:45,tight?32:47);
-  if(hasAir)label(airport,'新郑机场','转郑州航空港站',day===6?4:0,tight?25:40,tight?35:53);
-  if(hasRail)label(railPath[4],legs.includes('eve')?'郑州':'郑州东',legs.includes('eve')?'去程郑州 · 返程郑州东':'同站换乘',day===6?4:0,tight?-10:-37,day<0?(tight?-39:-60):(tight?29:45));
+  if(hasAir)label(airport,'新郑机场','转郑州航空港站',day===6||ride.station.value!=='air'?6:0,tight?25:40,tight?35:53);
+  if(hasRail)label(railPath[4],legs.includes('eve')?'郑州':'郑州东',legs.includes('eve')?'去程郑州 · 返程郑州东':'同站换乘',day===6||!['eve','gz','hm'].includes(ride.station.value)?6:0,tight?-10:-37,day<0?(tight?-39:-60):(tight?29:45));
   if(legs.includes('eve')&&!hasRail)label(cities['郑州'],'郑州站','同站换乘',0,tight?-20:-37,tight?29:45);
-  if(day!==5)label(railPath[0],day===6?'往广东':day===0?'从广东来':'往返广东',day===-1?'轻点虚线看时间':day===6&&viaFy?'广州白云 · 12:15':modes[legs[0]][0],day===6?6:0,tight?55:82,4)
+  if(day!==5)label(railPath[0],day===6?'往广东':day===0?'从广东来':'往返广东',day===-1?'往返时刻':day===6&&viaFy?'广州白云 · 12:15':modes[legs[0]][0],day===0?0:6,tight?55:82,4)
  }
  for(const [name,p] of Object.entries(cities)){
   if(['周口','洛阳','郑州','开封','驻马店'].includes(name)||tight&&['鹤壁','济源','许昌','漯河','焦作','平顶山'].includes(name))continue;
