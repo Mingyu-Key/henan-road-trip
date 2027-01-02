@@ -99,11 +99,13 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 .stayButton{display:flex;align-items:center;text-align:left;gap:8px;padding:10px 12px;width:100%;margin:-6px 0 15px;border-radius:11px;border:1px solid #c8e0d4;color:var(--ink);background:#eaf4ec;font-size:13px}
 .stayButton span{margin-left:auto;font-weight:700}.stayButton svg{width:20px;height:20px}.inn{background:white;padding:13px 16px;border:1px solid var(--rule);border-left:4px solid var(--tone);border-radius:12px;margin-top:12px}
 .inn>b{font-size:12px;color:var(--tone)}.inn strong{display:block;font-size:16px;margin-top:3px}.inn div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin:9px 0 3px;padding-top:8px}.inn button{color:var(--ink);font-weight:600}
-@media(max-width:1230px){#switcher>strong{display:none}#switcher{gap:9px;padding:0 12px}#choices{gap:5px}#choices button,#compare{padding:7px 9px}}
-@media(max-width:1060px){#choices button,#compare{font-size:12px;padding:6px}#choices b{font-size:12px;margin-right:3px}}
+@media(max-width:1350px){#switcher>strong{display:none}#switcher{gap:9px;padding:0 12px}#choices{gap:5px}#choices button,#compare{padding:7px 9px}}
+@media(max-width:1160px){#choices button,#compare{font-size:12px;padding:6px}#choices b{font-size:12px;margin-right:3px}}
 @media(max-width:900px){#switcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;height:auto;padding:6px 8px}#choices{display:contents}#choices button{padding:6px 0;line-height:17px}#switcher #compare{flex-direction:row;justify-content:center;margin:0;gap:3px;font-size:11px;padding:3px;height:100%}#compare svg{height:16px}}
 @media(max-width:380px){#choices button,#choices button b{font-size:11px}#choices button b{margin-right:2px}#switcher{padding:6px 4px;gap:3px}}
-@media(max-width:480px){#choices button b{display:block;margin:0}}
+@media(min-width:901px) and (max-width:1000px){#choices button,#compare{padding:6px 3px}#choices{gap:3px}}
+@media(max-width:900px){#switcher{grid-template-columns:repeat(3,minmax(0,1fr))}#choices button{padding:5px 0}}
+@media(max-width:340px){#choices button b{display:block;margin:0}}
 </style>
 </head><body>
 <svg style="display:none"><defs>
@@ -122,7 +124,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <dialog id="compareBox" aria-labelledby="compareTitle"><div class="top"><h2 id="compareTitle">行程与费用对比</h2><button class="close" aria-label="关闭对比">×</button></div>
 <p>点击一行切换方案。里程为自驾主线，最长一段只算驾驶时间，不含休息、停车和拥堵。</p>
 <div id="matrix"></div>
-<footer>各路线独立计价，修改在本次打开期间保留。5 天方案默认前一晚出发，跨 6 个自然日。7 天的两种返程共用同一条自驾路线。车票、航班和费用均为估算。</footer></dialog>
+<footer>各路线独立计价，修改在本次打开期间保留。5 天方案默认前一晚出发，跨 6 个自然日。驻马店方案的两种返程共用同一条自驾路线。车票、航班和费用均为估算。</footer></dialog>
 <main><aside><div id="plan"></div></aside>
 <section id="view" aria-label="河南三维地形自驾路线图">
 <canvas id="land"></canvas><canvas id="route" aria-label="悬停或轻点虚线查看往返时刻，实线查看车程，拖动旋转，滚轮缩放，双指平移"></canvas>
@@ -141,7 +143,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 <div class="total"><small id="group"></small><div><b id="bill" aria-live="polite"></b><span>你付约 <em id="pp"></em></span></div><div id="breakbar"></div><small id="others"></small><br><small id="reserve"></small></div>
 <div id="items"></div>
 <p id="math"></p>
-<p>按 1 月下旬出发估算。默认免费用车，油费、通行费和停车另列。票价、房价和餐费是预留金额。购物、额外行李及广东端接送另计。</p>
+<p>按 1 月下旬出发估算。票价、房价和餐费均为预留金额。租车费、油费、通行费和停车分列，购物和额外行李另计。</p>
 </section>
 <form id="rates">
 <fieldset><legend>同行与个人交通</legend><div class="fields" id="groupFields"></div><div class="fields" id="rideFields"></div><p id="modeNote"></p></fieldset>
@@ -161,6 +163,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 const $=id=>document.getElementById(id),ico=id=>'<svg><use href="#'+id+'"/></svg>',arrow=ico('arrow');
 const colors=['#00766D','#225CC0','#886400','#C04408','#AF245C','#7441B3','#263952'];
 const plans={
+ week:{title:'豫西慢游',count:7,start:'2027-01-28',km:953,max:'2小时21分',feature:'洛阳连住两晚，白天去栾川',summary:'开封看演出，洛阳连住两晚。第 4 天午后开往栾川，次日登老君山，下山回洛阳。经许昌回周口，你独自到阜阳住一晚再飞广州。'},
  museum:{title:'洛博龙门',count:6,start:'2027-01-27',km:943,max:'2小时21分',feature:'上午洛阳博物馆，下午龙门石窟',summary:'第 3 天逛洛阳博物馆和龙门石窟，晚上住栾川凤凰天街。次日早上登老君山，下山回洛阳，再经许昌回周口。'},
  'luoyang-stay':{title:'洛阳两晚',count:6,start:'2027-01-27',km:930,max:'2小时21分',feature:'下山回洛阳，次日经许昌',summary:'登山前住栾川凤凰天街，下山回洛阳，次日经许昌灞陵桥返周口。鸡冠洞往返另约 17 公里。'},
  'xuchang-plus':{title:'许昌加强版',count:6,start:'2027-01-27',km:853,max:'2小时19分',feature:'西司夜市、鸡冠洞可选、灞陵桥',summary:'开封看演出，洛阳夜游，登山前住栾川。可选的鸡冠洞往返约 11 公里，已留在市内绕行预算中。下山住鲁山，次日经许昌回周口。'},
@@ -170,7 +173,7 @@ const plans={
  cave:{title:'鸡冠洞',count:5,km:825,max:'3小时50分',feature:'栾川过夜，游溶洞',summary:'登山后住栾川。第 4 天上午游鸡冠洞，午后回周口，途中安排两次休息。'}
 };
 const tabs=Object.keys(plans);
-let key,plan,last,five,six,enhanced,comfort,museum,cave,baseDays,days,drives,roads,day=-1;
+let key,plan,last,five,six,enhanced,comfort,museum,week,stays,stayPoints,mountDay,cave,baseDays,days,drives,roads,day=-1;
 const sevenDays=
 [
  ['午前到周口，下午去开封','广州 → 阜阳 → 周口东 → 开封','自驾约 147 公里 · 预留 2 小时 30 分','住开封',[
@@ -373,14 +376,14 @@ const enhancedDays=[
  ],sixDays[4][5]],
  sixDays[5]
 ];
-const stays=[
+const baseStays=[
  {field:'kfRoom',city:'开封',brand:'维也纳',name:'维也纳酒店（开封博物馆万达店）',id:121867049,price:230,area:'龙亭区 · 五大街与安康路交叉口向西 100 米',buffet:'07:00–09:30',note:'免费停车。次日 07:00 吃早餐，07:45 前退房，开车去清明上河园。'},
  {field:'lyRoom',city:'洛阳',brand:'丽枫',name:'丽枫酒店（洛阳龙门高铁站店）',id:130928953,price:260,area:'洛龙区 · 通衢路，龙门站附近',buffet:'07:00–10:00',note:'免费停车。建议选安静朝向，次日吃完早餐开车去龙门石窟。'},
  {field:'lcRoom',city:'栾川',brand:'维也纳',name:'维也纳酒店（洛阳栾川老君山凤凰天街美食街店）',id:122363039,price:220,area:'栾川 · 滨河大道凤凰天街 25 号楼天汇中心',buffet:'07:00–09:30',note:'景区外，酒店列有地暖及免费停车。早上 06:15 出发，建议选无早房或前晚询问能否打包。'},
  {field:'returnRoom',city:'洛阳',brand:'全季',name:'全季酒店（洛阳市政府正大国际中心店）',id:124224783,price:280,area:'洛龙区 · 金城寨街与展览路交叉口向北 100 米，正大国际西区',buffet:'07:00–10:00',note:'免费停车。下山后在商圈吃晚饭，次日 08:00 吃早餐，09:00 退房前往许昌。'},
  {field:'solo',city:'阜阳',brand:'全季',name:'全季酒店（阜阳西站双清湾水街店）',id:108799384,price:220,area:'颍州区 · 三清路明月双清湾 S1 号楼 S107 号',buffet:'07:00–10:00',note:'你单住一间。次日 07:15 计划打车去机场，提前退房备好早餐，航班提前则更早出发。'}
 ];
-const stayPoints=[[252.7, -349.2], [-400.5, -255.8], [-698.4, 101.1], [-405.5, -264.7], [810.0, 501.8]];
+const basePoints=[[252.7, -349.2], [-400.5, -255.8], [-698.4, 101.1], [-405.5, -264.7], [810.0, 501.8]];
 const comfortDays=[
  ['到开封，城墙散步逛夜市',sixDays[0][1],'自驾约 156 公里 · 预留 2 小时 30 分','开封维也纳',[
   ...sixDays[0][4].slice(0,5),
@@ -437,7 +440,38 @@ museumDays[2]=['洛阳博物馆与龙门石窟','洛阳博物馆 → 龙门石�
   ['21:00 起','休息','核对老君山入园和索道公告，次日 06:15 出发。']
  ],'提前在「洛阳博物馆」公众号实名预约上午场，凭预约证件原件入馆。周一通常闭馆。龙门冬季 16:30 停售、17:00 停检，出行前再核对公告。遇雨雪提早结束游览，结冰或封路就留宿洛阳。'];
 const museumLink=()=>link('https://www.lymuseum.cn/server/','洛阳博物馆预约须知');
-const daySets={museum:museumDays,'luoyang-stay':comfortDays,'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
+const weekStays=[
+ baseStays[0],
+ {...baseStays[1],note:'连住两晚，免费停车。次日 08:00 吃早餐，09:00 出发去洛阳博物馆。'},
+ {...baseStays[1],field:'lySecond',note:'原房续住。次日睡到自然醒，09:45 前吃完早餐，午后前往栾川。'},
+ ...baseStays.slice(2)
+];
+const weekPoints=[basePoints[0],basePoints[1],...basePoints.slice(1)];
+const weekDays=[
+ comfortDays[0],comfortDays[1],
+ ['洛阳博物馆与龙门石窟','洛阳博物馆 → 龙门石窟 → 洛阳丽枫','自驾约 23 公里 · 洛阳连住第 2 晚','洛阳丽枫',[
+  ['08:00–09:00','自助早餐，行李留在房间','今晚续住。带好参观预约所用的证件原件。'],
+  ...museumDays[2][4].slice(1,6),
+  ['17:00–17:30','返回停车场','留半小时步行或乘景交车。'],
+  ['17:30–18:00','龙门石窟 → 洛阳丽枫','约 6 公里，回酒店停车。'],
+  ['18:00–20:00','洛龙区晚餐','在酒店附近找家本地菜馆，尝尝连汤肉片和水席小酥肉。']
+ ],'提前在「洛阳博物馆」公众号实名预约上午场，周一通常闭馆。龙门冬季 16:30 停售、17:00 停检，出发前核对当天公告。'],
+ ['洛阳休闲游，午后去栾川','洛阳丽枫 → 栾川凤凰天街','自驾约 142 公里 · 预留 2 小时 30 分','栾川维也纳',[
+  ['09:00–09:45','睡到自然醒，酒店吃早餐','丽枫自助早餐参考供应至 10:00。'],
+  ['09:45–11:30','洛龙区散步，回酒店退房','想清静就沿酒店附近街区走走，天气冷就留在房间休息。'],
+  ['11:30–13:00','午餐，核对洛栾高速路况','午餐后查看河南高速的沿线视频，确认没有结冰或交通管制再出发。'],
+  ['13:00–15:30','洛阳丽枫 → 栾川维也纳','经洛栾高速约 142 公里，途中留休息时间，趁天亮到凤凰天街。',['维也纳酒店栾川凤凰天街店']],
+  ['15:30–17:30','入住，检查登山装备','确认次日入园和索道安排，备好防滑装备。'],
+  ['17:30–19:30','凤凰天街晚餐','试试栾川豆腐，买好明早的干粮和水。酒店早餐晚于出发时间。',['栾川凤凰天街']],
+  ['21:00 起','早点休息','次日 06:15 出发去老君山。']
+ ],'遇冻雨、道路结冰或封路就在洛阳留宿，调整次日登山计划，别绕行山路。'],
+ comfortDays[3],comfortDays[4],
+ [...comfortDays[5].slice(0,4),[
+  ...comfortDays[5][4].slice(0,-1),
+  ['12:15 以后','取行李，返回市区','返程接驳已做预留，今天的餐费由你单独承担。']
+ ],comfortDays[5][5]]
+];
+const daySets={week:weekDays,museum:museumDays,'luoyang-stay':comfortDays,'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
 const title=()=>['五','六','七'][plan.count-5]+'日';
 
 const rail='https://www.12306.cn/index/',lj='https://www.laojunshan.cn/nd.jsp?fromColId=2&id=2582';
@@ -457,22 +491,24 @@ const nightSchedule='https://huoche.qunar.com/train/timetable/V1008';
 const transfers='https://zhdjpt.zzmetro.cn/lines/query/station/zid/10950';
 const modes={fy:['飞阜阳转火车',650],eve:['前晚动卧',550],dawn:['返程动卧',950],gz:['广州南高铁',800],hm:['虎门高铁',835],air:['广州飞郑州',730],night:['白云站直卧',341]};
 function choices(direction){
- return Object.entries(modes).filter(([k])=>six?k==='fy':!(five&&k==='fy')&&(direction==='out'?k!=='dawn':!['night','eve'].includes(k))).map(([k,[title,amount]])=>'<option value="'+k+'">'+(k==='fy'&&direction==='back'?'阜阳飞广州':title)+' · ¥'+amount+'</option>').join('');
+ return Object.entries(modes).filter(([k])=>(week||six)?k==='fy':!(five&&k==='fy')&&(direction==='out'?k!=='dawn':!['night','eve'].includes(k))).map(([k,[title,amount]])=>'<option value="'+k+'">'+(k==='fy'&&direction==='back'?'阜阳飞广州':title)+' · ¥'+amount+'</option>').join('');
 }
 const ride=rates.elements;
 function setup(id){
- key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';museum=key==='museum';comfort=museum||key==='luoyang-stay';enhanced=comfort||key==='xuchang-plus';
+ key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';week=key==='week';museum=week||key==='museum';comfort=museum||key==='luoyang-stay';enhanced=comfort||key==='xuchang-plus';
  $('date').value=plan.start||$('date').defaultValue;
+ stays=week?weekStays:baseStays;stayPoints=week?weekPoints:basePoints;
+ mountDay=week?4:five?2:3;
  baseDays=daySets[id];days=baseDays.slice();
  roads=roadSets[six?'xuchang':id];drives=driveSets[six?'xuchang':id];
  fields('groupFields',[['people','河南段总人数',2,1,1],['rooms','河南每晚房间数',2,1,1]]);
  $('groupFields').insertAdjacentHTML('beforeend','<label>去程方式<select name="station">'+choices('out')+'</select></label><label>返程方式<select name="back">'+choices('back')+'</select></label>');
- if(six){ride.station.parentElement.hidden=ride.back.parentElement.hidden=true}
- fields('rideFields',[['outPrice','去程总价（含接驳）',five?550:650],['backPrice','返程总价（含接驳）',five?950:650]]);
+ if(week||six){ride.station.parentElement.hidden=ride.back.parentElement.hidden=true}
+ fields('rideFields',[['outPrice','去程总价（含接驳）',week?1400:five?550:650],['backPrice','返程总价（含接驳）',week?1400:five?950:650]]);
  const [km,toll,park,taxi]=museum?[1000,430,100,150]:comfort?[990,430,100,150]:({xuchang:[940,395,100,150],zhumadian:[1080,450,100,150],longmen:[936,373,60,90],cave:[855,334,60,60]})[six?'xuchang':key];
- fields('carFields',[['rent','租车费 / 天',0],['days','用车天数',five?3:last,1,1],['km',comfort&&!museum?'含市内里程 · 不含鸡冠洞':'总里程（公里）',km],['litres','百公里油耗（升）',7.5],['petrol','92 号油价 / 升',8.02],['toll','全程高速费',toll],['park','停车合计',park],['taxi','市内打车合计',taxi]]);
- const hotels=comfort?stays.map((h,i)=>[h.field,'D'+(i+1)+' '+h.city+h.brand+(i===4?' · 单住':''),h.price]):five?[['zk','周口',220],['ly',cave?'洛阳 × 1 晚':'洛阳 × 2 晚',280],...(cave?[['lc','栾川 × 1 晚',260]]:[])]:[['room','每间每晚均价',260],['solo','阜阳单住 1 晚',260]];
- fields('stayFields',[...hotels,['meals','餐费 / 人 / 天',100],...(enhanced?[['buffer','节前机动金 · 全团共用',450]]:[])]);
+ fields('carFields',[['rent','租车费 / 天',week?200:0],['days','用车天数',five?3:last,1,1],['km',comfort&&!museum?'含市内里程 · 不含鸡冠洞':'总里程（公里）',km],['litres','百公里油耗（升）',week?6.24:7.5],['petrol','92 号油价 / 升',8.02],['toll','全程高速费',toll],['park','停车合计',park],['taxi','市内打车合计',taxi]]);
+ const hotels=comfort?stays.map((h,i)=>[h.field,'D'+(i+1)+' '+h.city+h.brand+(i===last-1?' · 单住':''),h.price]):five?[['zk','周口',220],['ly',cave?'洛阳 × 1 晚':'洛阳 × 2 晚',280],...(cave?[['lc','栾川 × 1 晚',260]]:[])]:[['room','每间每晚均价',260],['solo','阜阳单住 1 晚',260]];
+ fields('stayFields',[...hotels,['meals','餐费 / 人 / 天',week?200:100],...(enhanced?[['buffer','节前机动金 · 全团共用',450]]:[])]);
  if(five)ride.zk.parentElement.firstChild.replaceWith(Object.assign(document.createElement('span'),{id:'zkCount'}));
  const tickets=cave?[['other','鸡冠洞',80]]:[['longmen','龙门石窟',90]];
  if(enhanced)tickets.push(['other','灞陵桥',30]);
@@ -487,7 +523,7 @@ function setup(id){
  $('moneyTitle').textContent=title()+' · '+plan.title+'预算';
  $('moneyOpen').setAttribute('aria-label','查看及调整'+title()+'预算');
  $('priceLinks').innerHTML=`
-<p>经阜阳的空铁方案每程含接驳预留 650 元。均为估算，出行日开行、票价及余票待确认。</p>
+<p>${week?'广州往返阜阳按机票每程 1,140 元，税费、高铁及两端接驳每程另留 260 元。返程票价暂按去程估算。':'经阜阳的空铁方案每程含接驳预留 650 元。'}均为估算，出行日开行、票价及余票待确认。</p>
 ${link('https://www.csair.com/','南航') }${link('https://train.qunar.com/train/tickets/fuyangxi-to-zhoukoudong/2026-12-28','阜阳西至周口东参考')}${link(rail,'铁路 12306')}
 ${link('https://huoche.qunar.com/train/tickets/zhoukoudong-to-fuyangxi/2026-12-26','周口东至阜阳西参考')}${link('https://aviability.com/zh-hans/flight/cz3932-china-southern/fug-can','CZ3932 航班参考')}
  <p>每个方案按各自选择的交通方式计价。前晚动卧去程含郑州换乘，返程动卧含郑州东换乘。经阜阳飞回广州的方案中，阜阳 1 晚由你单独承担。</p>
@@ -566,6 +602,13 @@ function updateFive(){
 }
 function updateDays(){
  if(five){updateFive();return}
+ if(week){
+  roads=weekRoads;drives=weekDrives;
+  $('travelHint').textContent='河南 5 晚，洛阳丽枫连住两晚。阜阳第 6 晚单住。你计 7 天餐费，同伴计 6 天。';
+  $('rentalHint').textContent='周口东第 1 天取车、第 6 天还车。按混动 SUV 含基础保障估算，租车、油费、高速费全由你付。停车和市内打车均摊。雪地胎另询门店。';
+  $('modeNote').textContent='仅你一人经阜阳往返广州。两程均预留机票、税费、高铁和接驳，实际班次与价格待确认。';
+  return
+ }
  if(six){
   if(enhanced){
    const visit=!museum&&ride.grotto.value!=='0';
@@ -657,7 +700,7 @@ $('modeNote').textContent='你一人经阜阳往返，交通预留含接驳。�
  ride.solo.disabled=ride.solo.parentElement.hidden=back!=='fy';
 }
 function modePicker(){
- if(six)return '';
+ if(week||six)return '';
  return '<div class="picker">'+[['station','去程','out'],['back','返程','back']].map(([field,title,dir])=>'<label>'+title+'<select aria-label="'+title+'交通" onchange="setRide(\''+field+'\',this.value)">'+choices(dir).replace('value="'+ride[field].value+'"','selected value="'+ride[field].value+'"')+'</select></label>').join('')+'</div>';
 }
 function setRide(key,value){
@@ -677,16 +720,17 @@ function price(){
  data.delete('station');data.delete('back');
  const v=Object.fromEntries([...data].map(([k,n])=>[k,Number(n)])),n=v.people;
  const mileage=v.km+(comfort&&v.grotto?16.8:0),fuel=mileage*v.litres/100,nights=last-Number(night)-Number(solo||ride.back.value==='dawn');
- const stay=comfort?stays.slice(0,4).reduce((t,h)=>t+v[h.field],0):five?v.zk*(nights-2)+v.ly*(cave?1:2)+(cave?v.lc:0):v.room*nights;
+ const stay=comfort?stays.slice(0,-1).reduce((t,h)=>t+v[h.field],0):five?v.zk*(nights-2)+v.ly*(cave?1:2)+(cave?v.lc:0):v.room*nights;
  const ticket=v.kf+v.lj+v.lift+v.extra+(cave?0:v.longmen)+(key==='longmen'?0:v.other)+(enhanced&&!museum?v.grotto:0),mealDays=five?5:last;
  const rows=[
  ['你的往返交通 · 1 人',v.outPrice+v.backPrice,'#80aecf'],
- ['租车费',v.days*v.rent,'#70c7ae'],
- ['汽油费',fuel*v.petrol,'#d8ad53'],
- ['高速通行费',v.toll,'#c18e69'],
+ [week?'租车费 · 你付':'租车费',v.days*v.rent,'#70c7ae'],
+ [week?'汽油费 · 你付':'汽油费',fuel*v.petrol,'#d8ad53'],
+ [week?'高速通行费 · 你付':'高速通行费',v.toll,'#c18e69'],
  ['住宿 · '+v.rooms+' 间 × '+nights+' 晚',v.rooms*stay,'#ef885c'],
  ...(solo?[['阜阳住宿 · 你单住 1 晚',v.solo,'#e7ae6a']]:[]),
  ['餐饮 · '+mealDays+' 天',n*mealDays*v.meals,'#ad9ad2'],
+ ...(week?[['返程当天餐费 · 你单独承担',v.meals,'#9587c1']]:[]),
  ['门票及索道',n*ticket,'#b3c66c'],
  ['停车与市内打车',v.park+v.taxi,'#aebebe'],
  ...(enhanced?[['节前机动金 · 全团',v.buffer,'#ad8262']]:[])
@@ -694,7 +738,7 @@ function price(){
  const total=rows.reduce((sum,row)=>sum+Math.round(row[1]),0);
  $('group').textContent='广东往返 1 人 · 河南同行 '+n+' 人 · 合计';
  $('bill').textContent=$('estimate').textContent=cash(total);
- const fare=Math.round(v.outPrice+v.backPrice),personal=fare+(solo?Math.round(v.solo):0),shared=total-personal,mine=personal+shared/n;
+ const fare=Math.round(v.outPrice+v.backPrice),personal=fare+(solo?Math.round(v.solo):0)+(week?Math.round(v.days*v.rent)+Math.round(fuel*v.petrol)+Math.round(v.toll)+Math.round(v.meals):0),shared=total-personal,mine=personal+shared/n;
  plan.summaryCost={nights:nights+Number(solo),shared,personal};
  plan.returnFares[ride.back.value]=v.backPrice;
  $('pp').textContent=cash(mine);
@@ -703,7 +747,7 @@ function price(){
  $('reserve').textContent=enhanced?'已含全团机动金 '+cash(v.buffer)+'，由同行人均摊。可在下方调整。':'含约 10% 机动金，全团建议准备  '+cash(Math.ceil(total*1.1/100)*100);
  $('items').innerHTML=rows.map(([name,sum,tone])=>'<div class="expense"><span><i style="--tone:'+tone+'"></i>'+name+'</span><b>'+cash(sum)+'</b></div>').join('');
  $('breakbar').innerHTML=rows.filter(row=>Math.round(row[1])>0).map(([,sum,tone])=>'<i style="flex:'+Math.round(sum)+';background:'+tone+'"></i>').join('');
- $('math').textContent='你的往返交通费 '+cash(fare)+(solo?' 和阜阳住宿 '+cash(v.solo):'')+' 单独算。河南段 '+cash(shared)+' 按 '+n+' 人均摊，含每人景点费 '+cash(ticket)+'。河南住宿每间共 '+cash(stay)+'。按 '+mileage+' 公里、每百公里 '+v.litres+' 升，预计用油 '+Number(fuel.toFixed(1))+' 升。各项按整元汇总。';
+ $('math').textContent='你的往返交通费 '+cash(fare)+(solo?' 和阜阳住宿 '+cash(v.solo):'')+(week?'，以及租车、汽油、高速费和第 7 天餐费均由你承担，合计 '+cash(personal)+'。其余费用（含停车和市内打车）':' 单独算。河南段 ')+cash(shared)+' 按 '+n+' 人均摊，含每人景点费 '+cash(ticket)+'。河南住宿每间共 '+cash(stay)+'。按 '+mileage+' 公里、每百公里 '+v.litres+' 升，预计用油 '+Number(fuel.toFixed(1))+' 升。各项按整元汇总。';
 }
 rates.oninput=e=>{
  if(['station','back'].includes(e.target.name)){setRide(e.target.name,e.target.value);return}
@@ -719,14 +763,14 @@ $('jump').onclick=()=>{$('moneyGrid').scrollTop=$('moneyGrid').scrollTop>110?0:$
 
 function address(){
  const q=new URLSearchParams(location.hash.slice(1));
- const id=q.get('route')||'museum';
+ const id=q.get('route')||'week';
  if(!tabs.includes(id))throw Error('未知路线');
  const back=q.get('back');
  choose(id,back,false,q.get('out'))
 }
 function shareAddress(){
  const route=new URLSearchParams({route:key});
- if(!six){route.set('out',ride.station.value);route.set('back',ride.back.value)}
+ if(!six&&!week){route.set('out',ride.station.value);route.set('back',ride.back.value)}
  if(location.hash.slice(1)!==route.toString())history.replaceState(null,'','#'+route)
 }
 function choose(id,back,write=true,out){
@@ -780,17 +824,17 @@ function toggleVisit(){
 }
 function stayButton(i){
  const full=i===-1;
- const sum=stays.reduce((t,h,j)=>t+(full||i===j?Number(ride[h.field].value)*(j===4?1:ride.rooms.value):0),0);
- return '<button class="stayButton" onclick="showStay('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5v15m18 0v-8q0-3-3-3h-6v6M3 15h18"/><circle cx="7.5" cy="10.5" r="2"/></svg><b>'+(full?'5 晚酒店与导航':stays[i].city+' · '+stays[i].brand+'住宿详情')+'</b><span>'+(rates.checkValidity()?cash(sum):'待补全')+'　›</span></button>'
+ const sum=stays.reduce((t,h,j)=>t+(full||i===j?Number(ride[h.field].value)*(j===last-1?1:ride.rooms.value):0),0);
+ return '<button class="stayButton" onclick="showStay('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5v15m18 0v-8q0-3-3-3h-6v6M3 15h18"/><circle cx="7.5" cy="10.5" r="2"/></svg><b>'+(full?last+' 晚酒店与导航':stays[i].city+' · '+stays[i].brand+'住宿详情')+'</b><span>'+(rates.checkValidity()?cash(sum):'待补全')+'　›</span></button>'
 }
 function showStay(i){
  const cards=stays.map((hotel,j)=>{
   if(i!==-1&&j!==i)return '';
-  const amount=ride[hotel.field],rooms=j===4?1:ride.rooms.value;
+  const amount=ride[hotel.field],rooms=j===last-1?1:ride.rooms.value;
   const map='https://uri.amap.com/search?keyword='+encodeURIComponent(hotel.name)+'&city='+encodeURIComponent(hotel.city)+'&view=map&src=henantrip';
-  return '<section class="inn" style="--tone:'+colors[j]+'"><b>D'+(j+1)+'　'+date(j)+' · '+hotel.city+'</b><strong>'+hotel.name+'</strong><p>'+hotel.area+'</p><p>自助早餐 '+hotel.buffet+'<br>'+(museum&&j===1?'免费停车。次日 08:00 吃早餐，09:00 退房出发去洛阳博物馆。':hotel.note)+'</p><div><b>'+(amount.checkValidity()?cash(amount.value):'待补全')+' / 间 × '+rooms+' 间</b><button onclick="$(&quot;notes&quot;).close();go('+j+')">当天行程 ›</button></div>'+link('https://hotels.ctrip.com/hotels/'+hotel.id+'.html','携程看房')+link(map,'高德定位')+'</section>'
+  return '<section class="inn" style="--tone:'+colors[j]+'"><b>D'+(j+1)+'　'+date(j)+' · '+hotel.city+'</b><strong>'+hotel.name+'</strong><p>'+hotel.area+'</p><p>自助早餐 '+hotel.buffet+'<br>'+(key==='museum'&&j===1?'免费停车。次日 08:00 吃早餐，09:00 退房出发去洛阳博物馆。':hotel.note)+'</p><div><b>'+(amount.checkValidity()?cash(amount.value):'待补全')+' / 间 × '+rooms+' 间</b><button onclick="$(&quot;notes&quot;).close();go('+j+')">当天行程 ›</button></div>'+link('https://hotels.ctrip.com/hotels/'+hotel.id+'.html','携程看房')+link(map,'高德定位')+'</section>'
  }).join('');
- notes(i===-1?'5 晚住宿与导航':'第 '+(i+1)+' 晚 · '+stays[i].city,'<p>每间目标价 200–300 元，尚未预订。除赶早出发外优先选含早房，房价、停车及供餐以酒店确认为准。点预算可逐晚改价。</p>'+cards);
+ notes(i===-1?last+' 晚住宿与导航':'第 '+(i+1)+' 晚 · '+stays[i].city,'<p>每间目标价 200–300 元，尚未预订。除赶早出发外优先选含早房，房价、停车及供餐以酒店确认为准。点预算可逐晚改价。</p>'+cards);
  $('notes').scrollTop=0
 }
 function panel(){
@@ -804,15 +848,15 @@ function panel(){
  $('bothKey').style.cssText='--out:'+colors[0]+';--back:'+colors[back==='fy'?last-1:last];
  const d=days[day];
  $('plan').innerHTML=day===-1?
- '<div class="top"><h2>'+title()+' · '+plan.title+(enhanced?'':'线')+'</h2><span class="tag">周口东取还车</span></div><p class="summary">'+ride.people.value+' 人 · '+ride.rooms.value+' 间房<i></i>'+(ride.rent.value==='0'?'免费用车':'自驾')+'<i></i>广东往返 1 人</p>'+modePicker()+(comfort?stayButton(-1):'')+
- days.map(([name,route,km,hotel],i)=>'<button class="day '+(i===(five?2:3)?'feature':'')+'" style="--c:'+colors[i]+'" onclick="go('+i+')"><span class="mark"><b>D'+(i+1)+'</b><small>'+date(i).split(' ')[1]+'</small></span><div><h3>'+name+'</h3><p>'+route+'</p><p>'+km.split(' · ')[0]+' · '+hotel+'</p></div>'+arrow+'</button>').join('')+
+ '<div class="top"><h2>'+title()+' · '+plan.title+(enhanced?'':'线')+'</h2><span class="tag">周口东取还车</span></div><p class="summary">'+ride.people.value+' 人 · '+ride.rooms.value+' 间房<i></i>'+(ride.rent.value==='0'?'免费用车':week?'混动 SUV':'自驾')+'<i></i>广东往返 1 人</p>'+modePicker()+(comfort?stayButton(-1):'')+
+ days.map(([name,route,km,hotel],i)=>'<button class="day '+(i===mountDay?'feature':'')+'" style="--c:'+colors[i]+'" onclick="go('+i+')"><span class="mark"><b>D'+(i+1)+'</b><small>'+date(i).split(' ')[1]+'</small></span><div><h3>'+name+'</h3><p>'+route+'</p><p>'+km.split(' · ')[0]+' · '+hotel+'</p></div>'+arrow+'</button>').join('')+
  '<div class="note"><strong>自驾约 '+plan.km+' 公里 · 最长一段 '+plan.max+'</strong>'+plan.summary+(out==='eve'?' 前晚出发，跨 '+(plan.count+1)+' 个自然日。':'')+' 航班和车次为参考。</div>':
- '<div style="--c:'+colors[day]+'"><div class="top"><button class="back" onclick="go(-1)">'+arrow+title()+'总览</button><span class="tag">'+d[3]+'</span></div><p class="kicker">DAY 0'+(day+1)+'　/　'+date(day,true)+'</p><h2>'+d[0]+'</h2><p class="summary">'+d[2]+'</p>'+([0,1,last-1,last].includes(day)?modePicker():'')+(comfort&&day<5?stayButton(day):'')+'<div>'+
+ '<div style="--c:'+colors[day]+'"><div class="top"><button class="back" onclick="go(-1)">'+arrow+title()+'总览</button><span class="tag">'+d[3]+'</span></div><p class="kicker">DAY 0'+(day+1)+'　/　'+date(day,true)+'</p><h2>'+d[0]+'</h2><p class="summary">'+d[2]+'</p>'+([0,1,last-1,last].includes(day)?modePicker():'')+(comfort&&day<last?stayButton(day):'')+'<div>'+
  d[4].map(([t,h,p,points])=>'<div class="line"><i class="dot"></i><div><time>'+t+'</time><b>'+h+'</b><p>'+p+'</p>'+(points?points.map(poi).join(''):'')+'</div></div>').join('')+'</div>'+
- (day===(five?2:3)?'<button class="mount launch">'+ico('mt')+'打开老君山三条登顶路线</button>':[0,last-1,last].includes(day)&&!(key==='longmen'&&day===3)?link(rail,'铁路 12306 查票')+(['air','fy'].includes((day===0?ride.station:ride.back).value)?'　'+link('https://www.csair.com/','南航查票'):''):day===1?link('https://www.qmsyun.com/Mobile_page/o_program.php','查看清明上河园当天节目表'):(key==='longmen'&&day===3||!five&&day===2)?link('https://www.lmsk.cn/','龙门石窟开放时间与预约')+(five?link(rail,'铁路 12306 查票'):''):'')+
+ (day===mountDay?'<button class="mount launch">'+ico('mt')+'打开老君山三条登顶路线</button>':[0,last-1,last].includes(day)&&!(key==='longmen'&&day===3)?link(rail,'铁路 12306 查票')+(['air','fy'].includes((day===0?ride.station:ride.back).value)?'　'+link('https://www.csair.com/','南航查票'):''):day===1?link('https://www.qmsyun.com/Mobile_page/o_program.php','查看清明上河园当天节目表'):(key==='longmen'&&day===3||!five&&day===2)?link('https://www.lmsk.cn/','龙门石窟开放时间与预约')+(five?link(rail,'铁路 12306 查票'):''):'')+
  (museum&&day===2?museumLink():enhanced&&day===2?link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞游览须知')+'<button class="visit" onclick="toggleVisit()">'+(ride.grotto.value==='0'?'加入鸡冠洞':'跳过鸡冠洞')+' · '+(ride.grotto.value==='0'?'+':'−')+cash(80*Number(ride.people.value))+(comfort?' 门票，同步调整油费':'')+'</button>':'')+
- (enhanced&&day===4?link('https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html','灞陵桥景区介绍'):'')+
- '<div class="note">'+(enhanced&&day===3&&date(3,true).startsWith('2027.1.30 ')?'周六遇北方小年，预留排队时间。':'')+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
+ (enhanced&&day===last-1?link('https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html','灞陵桥景区介绍'):'')+
+ '<div class="note">'+(enhanced&&day===mountDay&&date(mountDay,true).startsWith('2027.1.30 ')?'周六遇北方小年，预留排队时间。':'')+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
  document.querySelector('aside').scrollTop=0;
 }
 $('date').onchange=()=>{if($('date').value){plan.start=$('date').value;updateDays();panel();paint()}else $('date').value=plan.start||$('date').defaultValue};
@@ -883,6 +927,11 @@ museumRoads.push([[-400.7,-255.8],[-400.7,-255.9],[-400.7,-256.0],[-400.6,-256.0
 museumDrives[3]=[2,'洛阳博物馆 → 龙门石窟',11.6,'11分钟','1小时（含停车步行）'];
 museumDrives[4]=[2,'龙门石窟 → 栾川维也纳',138.3,'1小时36分','2小时15分'];
 museumDrives.push([2,'洛阳丽枫 → 洛阳博物馆',5.5,'7分钟','30分钟（含停车安检）']);
+const weekRoads=museumRoads.slice(),weekDrives=museumDrives.map(([id,...leg])=>[id>2?id+1:id,...leg]);
+weekRoads[4]=[[-400.7,-255.8],[-400.7,-255.9],[-400.7,-256.0],[-400.6,-256.0],[-400.1,-256.1],[-399.5,-256.2],[-399.5,-255.6],[-399.5,-255.4],[-399.4,-254.8],[-399.4,-254.6],[-399.4,-254.5],[-399.4,-253.7],[-399.3,-252.7],[-399.5,-252.7],[-399.9,-252.8],[-400.6,-252.7],[-400.8,-252.7],[-401.3,-252.7],[-402.2,-252.6],[-402.5,-252.6],[-405.1,-252.5],[-405.4,-252.5],[-406.2,-252.5],[-406.3,-252.5],[-406.7,-252.5],[-407.0,-252.5],[-407.2,-252.4],[-407.5,-252.4],[-407.7,-252.3],[-408.0,-252.3],[-408.1,-252.2],[-408.4,-252.1],[-408.8,-251.9],[-409.2,-251.7],[-409.5,-251.4],[-410.4,-250.7],[-411.4,-249.9],[-411.6,-249.7],[-412.0,-249.5],[-413.2,-248.5],[-413.7,-248.1],[-414.0,-247.8],[-414.1,-247.8],[-414.9,-247.1],[-415.3,-246.7],[-415.7,-246.4],[-416.0,-246.1],[-417.0,-245.1],[-417.1,-245.0],[-417.3,-244.8],[-417.7,-244.5],[-418.0,-244.3],[-418.4,-244.0],[-418.5,-244.0],[-418.7,-243.9],[-419.1,-243.7],[-419.5,-243.5],[-419.8,-243.4],[-420.0,-243.4],[-420.1,-243.4],[-420.2,-243.4],[-420.2,-243.5],[-420.3,-243.6],[-420.2,-243.7],[-420.1,-243.8],[-420.0,-243.8],[-419.9,-243.7],[-419.8,-243.6],[-419.6,-243.3],[-419.3,-242.5],[-418.9,-241.7],[-418.8,-241.5],[-418.8,-241.2],[-418.7,-241.0],[-418.5,-240.7],[-418.4,-240.3],[-418.0,-238.7],[-417.9,-238.2],[-417.8,-237.8],[-417.7,-237.4],[-417.7,-237.1],[-417.6,-236.8],[-417.6,-236.6],[-417.6,-236.4],[-417.6,-236.2],[-417.6,-236.0],[-417.6,-235.8],[-417.6,-235.4],[-417.6,-234.6],[-417.6,-233.9],[-417.6,-233.7],[-417.6,-233.6],[-417.7,-233.4],[-417.7,-233.1],[-417.8,-232.9],[-417.8,-232.8],[-417.9,-232.6],[-417.9,-232.5],[-418.0,-232.3],[-418.1,-232.1],[-418.2,-232.0],[-418.2,-231.8],[-418.3,-231.7],[-418.4,-231.5],[-418.6,-231.3],[-418.9,-230.8],[-419.1,-230.5],[-419.2,-230.3],[-419.3,-230.1],[-419.6,-229.8],[-419.8,-229.4],[-420.1,-228.6],[-420.2,-228.2],[-420.4,-227.5],[-420.4,-227.4],[-420.5,-227.1],[-420.6,-226.4],[-420.5,-225.7],[-420.5,-225.2],[-420.5,-225.0],[-420.5,-224.8],[-420.4,-224.1],[-420.3,-223.5],[-420.1,-221.2],[-419.9,-220.0],[-419.8,-219.0],[-419.8,-218.8],[-419.8,-218.5],[-419.7,-218.3],[-419.7,-218.1],[-419.6,-217.8],[-419.6,-217.6],[-419.5,-217.4],[-419.5,-217.1],[-419.4,-216.8],[-419.2,-215.7],[-418.6,-214.0],[-418.4,-213.1],[-418.2,-212.7],[-418.2,-212.2],[-418.1,-211.2],[-418.1,-210.6],[-418.2,-209.9],[-418.3,-209.0],[-418.5,-208.1],[-418.5,-207.9],[-418.6,-207.7],[-418.6,-207.4],[-418.6,-207.2],[-418.6,-206.9],[-418.5,-206.7],[-418.5,-206.1],[-418.4,-205.5],[-418.1,-204.6],[-417.9,-203.7],[-417.7,-202.8],[-417.6,-201.9],[-417.5,-201.3],[-417.5,-200.6],[-417.5,-199.5],[-417.7,-198.6],[-417.8,-197.9],[-418.0,-197.2],[-418.1,-196.8],[-418.3,-196.3],[-418.6,-195.6],[-419.1,-194.7],[-419.2,-194.4],[-419.7,-193.7],[-420.2,-193.0],[-420.8,-192.3],[-421.4,-191.5],[-422.1,-190.5],[-422.3,-190.2],[-422.5,-189.9],[-423.1,-188.7],[-423.6,-187.6],[-423.8,-187.1],[-424.1,-186.4],[-424.3,-186.0],[-425.0,-184.8],[-425.6,-183.9],[-425.9,-183.5],[-426.3,-183.1],[-426.7,-182.6],[-426.9,-182.4],[-427.4,-181.9],[-428.5,-180.9],[-429.0,-180.6],[-429.9,-179.9],[-431.3,-178.9],[-432.2,-178.2],[-432.7,-177.8],[-433.4,-177.2],[-433.9,-176.6],[-434.4,-175.9],[-434.8,-175.3],[-435.1,-174.6],[-435.3,-174.3],[-435.4,-173.9],[-435.5,-173.5],[-435.7,-172.9],[-435.7,-172.4],[-435.8,-171.9],[-435.8,-171.5],[-435.8,-171.1],[-435.8,-170.5],[-435.7,-170.0],[-435.6,-169.5],[-435.6,-169.0],[-435.6,-168.5],[-435.6,-168.0],[-435.6,-167.5],[-435.6,-167.3],[-435.6,-167.1],[-435.7,-166.8],[-435.8,-166.3],[-436.0,-165.8],[-436.1,-165.4],[-436.3,-165.0],[-436.5,-164.6],[-436.7,-164.3],[-436.9,-163.9],[-437.2,-163.6],[-437.6,-163.2],[-438.0,-162.8],[-438.3,-162.5],[-438.6,-162.3],[-439.1,-162.0],[-439.5,-161.8],[-439.7,-161.7],[-440.2,-161.4],[-440.7,-161.3],[-441.3,-161.1],[-441.9,-161.0],[-442.5,-160.9],[-443.0,-160.7],[-443.4,-160.5],[-443.8,-160.3],[-444.2,-160.0],[-444.6,-159.7],[-444.8,-159.5],[-445.1,-159.2],[-445.3,-158.9],[-445.5,-158.6],[-445.7,-158.3],[-445.9,-158.0],[-446.0,-157.7],[-446.1,-157.4],[-446.2,-157.0],[-446.3,-156.6],[-446.4,-156.0],[-446.5,-155.5],[-446.5,-155.2],[-446.6,-154.8],[-446.8,-154.4],[-447.0,-154.0],[-447.3,-153.5],[-447.7,-153.0],[-448.1,-152.5],[-448.4,-151.9],[-448.6,-151.5],[-448.8,-151.0],[-449.0,-150.5],[-449.2,-149.9],[-449.3,-149.4],[-449.4,-148.9],[-449.6,-148.5],[-449.8,-148.0],[-450.0,-147.5],[-450.1,-147.2],[-450.3,-146.8],[-450.5,-146.4],[-450.8,-146.0],[-450.9,-145.7],[-451.0,-145.6],[-451.1,-145.3],[-451.5,-144.8],[-451.8,-144.4],[-452.2,-143.8],[-452.6,-143.4],[-453.0,-142.9],[-453.5,-142.4],[-453.8,-142.1],[-454.2,-141.8],[-454.7,-141.4],[-455.1,-141.1],[-455.3,-140.9],[-455.9,-140.5],[-456.7,-140.0],[-458.0,-139.4],[-459.2,-138.9],[-460.1,-138.4],[-461.1,-138.0],[-461.7,-137.7],[-462.1,-137.5],[-462.6,-137.2],[-463.0,-136.9],[-463.4,-136.6],[-463.8,-136.3],[-464.2,-135.8],[-464.5,-135.5],[-464.7,-135.2],[-464.9,-134.9],[-465.0,-134.8],[-465.1,-134.6],[-465.3,-134.3],[-465.5,-134.0],[-465.7,-133.6],[-465.9,-133.3],[-466.2,-133.0],[-466.4,-132.7],[-466.6,-132.5],[-466.9,-132.2],[-467.1,-132.0],[-467.7,-131.6],[-468.4,-131.2],[-468.5,-131.1],[-468.9,-130.9],[-469.2,-130.6],[-469.5,-130.3],[-469.8,-130.0],[-470.0,-129.7],[-470.3,-129.4],[-470.5,-129.0],[-470.7,-128.7],[-470.9,-128.3],[-471.1,-127.9],[-471.2,-127.4],[-471.3,-127.0],[-471.5,-126.6],[-471.8,-125.7],[-472.1,-125.2],[-472.3,-124.8],[-472.6,-124.4],[-472.8,-124.0],[-473.1,-123.5],[-473.3,-123.0],[-473.5,-122.5],[-473.5,-122.1],[-473.6,-121.7],[-473.6,-121.3],[-473.7,-120.9],[-473.6,-120.6],[-473.6,-120.2],[-473.6,-119.9],[-473.5,-119.5],[-473.4,-119.1],[-473.2,-118.7],[-473.1,-118.4],[-473.0,-118.2],[-472.8,-117.7],[-472.5,-117.2],[-472.3,-116.8],[-471.7,-115.7],[-471.6,-115.5],[-470.8,-113.9],[-470.0,-112.4],[-469.8,-112.0],[-469.7,-111.6],[-469.6,-111.2],[-469.5,-110.9],[-469.5,-110.6],[-469.5,-110.3],[-469.5,-110.0],[-469.6,-109.7],[-469.6,-109.5],[-469.7,-109.3],[-469.8,-109.0],[-470.0,-108.7],[-470.3,-108.4],[-470.4,-108.2],[-470.7,-108.0],[-471.0,-107.8],[-471.3,-107.6],[-471.7,-107.5],[-472.1,-107.4],[-472.9,-107.2],[-473.3,-107.0],[-473.6,-106.9],[-473.9,-106.8],[-474.1,-106.7],[-474.3,-106.5],[-474.4,-106.4],[-474.8,-106.1],[-475.5,-105.4],[-475.9,-105.0],[-476.2,-104.8],[-476.5,-104.6],[-477.0,-104.4],[-477.6,-104.2],[-478.2,-104.0],[-478.7,-103.8],[-479.1,-103.6],[-479.5,-103.4],[-479.7,-103.2],[-479.9,-103.0],[-480.2,-102.6],[-480.4,-102.3],[-480.7,-101.9],[-481.0,-101.5],[-481.2,-101.0],[-481.4,-100.8],[-481.7,-100.5],[-482.6,-99.7],[-483.0,-99.4],[-483.9,-98.8],[-484.2,-98.5],[-484.8,-98.0],[-485.2,-97.6],[-485.8,-96.8],[-485.9,-96.6],[-486.3,-96.1],[-486.5,-95.8],[-486.6,-95.4],[-486.8,-95.0],[-486.9,-94.9],[-487.1,-94.3],[-487.2,-93.8],[-487.2,-93.5],[-487.3,-93.2],[-487.3,-92.7],[-487.3,-92.4],[-487.3,-92.0],[-487.4,-91.5],[-487.4,-91.2],[-487.5,-90.9],[-487.6,-90.7],[-487.7,-90.5],[-487.9,-90.1],[-488.2,-89.8],[-488.6,-89.4],[-489.0,-89.2],[-489.5,-88.9],[-489.6,-88.8],[-489.7,-88.7],[-490.0,-88.5],[-490.1,-88.3],[-490.3,-88.1],[-490.5,-87.7],[-490.6,-87.3],[-490.8,-86.9],[-491.0,-86.4],[-491.2,-86.0],[-491.6,-85.4],[-491.8,-85.0],[-491.9,-84.8],[-492.0,-84.6],[-492.1,-84.4],[-492.1,-84.2],[-492.2,-84.0],[-492.2,-83.8],[-492.2,-83.5],[-492.3,-83.2],[-492.3,-83.0],[-492.2,-82.6],[-492.1,-82.2],[-492.1,-81.9],[-492.0,-81.7],[-491.8,-81.4],[-491.6,-81.0],[-491.4,-80.6],[-491.2,-80.3],[-491.0,-80.0],[-490.9,-79.7],[-490.8,-79.5],[-490.7,-79.2],[-490.7,-79.0],[-490.7,-78.8],[-490.6,-78.4],[-490.7,-78.1],[-490.7,-77.8],[-490.9,-77.4],[-491.1,-76.9],[-491.1,-76.7],[-491.2,-76.5],[-491.3,-76.4],[-491.3,-76.2],[-491.4,-75.9],[-491.5,-75.6],[-491.6,-75.3],[-491.6,-74.7],[-491.6,-73.9],[-491.7,-73.6],[-491.7,-73.3],[-491.7,-72.9],[-491.9,-72.5],[-491.9,-72.2],[-492.0,-72.0],[-492.2,-71.7],[-492.4,-71.4],[-492.8,-70.9],[-493.1,-70.6],[-493.3,-70.4],[-493.5,-70.1],[-493.7,-69.8],[-493.8,-69.6],[-493.9,-69.4],[-494.0,-69.1],[-494.1,-68.7],[-494.2,-68.4],[-494.2,-68.1],[-494.3,-67.5],[-494.3,-66.7],[-494.4,-66.1],[-494.6,-65.7],[-494.7,-65.2],[-494.8,-65.0],[-494.9,-64.8],[-495.2,-64.2],[-495.6,-63.7],[-495.9,-63.0],[-496.1,-62.4],[-496.5,-61.9],[-496.6,-61.6],[-496.8,-61.4],[-496.9,-61.1],[-497.0,-60.8],[-497.2,-60.1],[-497.3,-59.8],[-497.4,-59.4],[-497.5,-59.0],[-497.6,-58.7],[-497.7,-58.4],[-497.9,-58.1],[-498.1,-57.8],[-498.3,-57.5],[-498.6,-57.3],[-499.0,-57.0],[-499.4,-56.7],[-499.9,-56.5],[-501.2,-56.1],[-501.4,-56.0],[-501.6,-55.9],[-501.8,-55.8],[-502.1,-55.6],[-502.4,-55.3],[-502.7,-55.1],[-503.0,-55.0],[-503.2,-54.9],[-503.4,-54.9],[-503.7,-54.8],[-504.0,-54.8],[-504.3,-54.8],[-504.5,-54.8],[-504.9,-54.9],[-505.3,-55.0],[-505.4,-55.0],[-505.7,-55.0],[-506.0,-55.0],[-506.3,-55.0],[-506.6,-54.9],[-506.8,-54.8],[-507.2,-54.6],[-507.6,-54.4],[-508.0,-54.2],[-508.5,-54.0],[-509.5,-53.5],[-510.0,-53.3],[-510.5,-53.1],[-510.7,-53.0],[-510.9,-52.8],[-511.1,-52.7],[-511.3,-52.4],[-511.5,-52.2],[-511.8,-51.6],[-512.1,-51.2],[-512.2,-51.0],[-512.4,-50.8],[-512.5,-50.7],[-512.7,-50.5],[-512.9,-50.4],[-513.3,-50.1],[-513.7,-49.9],[-514.0,-49.7],[-514.4,-49.6],[-514.7,-49.6],[-515.1,-49.5],[-515.6,-49.5],[-516.0,-49.5],[-516.6,-49.5],[-516.9,-49.5],[-517.3,-49.5],[-517.7,-49.4],[-517.9,-49.3],[-518.2,-49.2],[-518.4,-49.0],[-518.5,-48.9],[-518.7,-48.8],[-518.9,-48.6],[-519.1,-48.4],[-519.3,-48.3],[-519.5,-48.1],[-519.6,-47.9],[-519.8,-47.6],[-520.0,-47.3],[-520.6,-46.3],[-521.1,-45.6],[-521.6,-45.2],[-522.1,-45.0],[-522.4,-44.9],[-522.6,-44.8],[-522.9,-44.7],[-523.8,-44.5],[-524.5,-44.3],[-524.8,-44.2],[-525.1,-44.1],[-525.3,-44.0],[-525.6,-43.9],[-526.0,-43.6],[-526.5,-43.3],[-526.8,-43.1],[-527.4,-42.6],[-528.3,-41.8],[-528.5,-41.6],[-528.9,-41.4],[-529.1,-41.3],[-529.2,-41.2],[-529.4,-41.1],[-530.4,-40.7],[-531.1,-40.5],[-532.6,-39.7],[-533.0,-39.6],[-533.5,-39.5],[-533.9,-39.4],[-534.3,-39.4],[-534.7,-39.3],[-535.2,-39.3],[-535.7,-39.1],[-536.0,-39.0],[-536.3,-38.9],[-536.6,-38.7],[-536.9,-38.5],[-537.1,-38.3],[-537.8,-37.7],[-538.3,-37.1],[-538.7,-36.8],[-538.9,-36.6],[-539.1,-36.4],[-539.4,-36.2],[-539.6,-36.1],[-539.9,-35.9],[-540.0,-35.8],[-540.2,-35.7],[-540.6,-35.5],[-541.4,-35.2],[-542.0,-35.0],[-542.8,-34.8],[-543.2,-34.6],[-543.8,-34.3],[-544.2,-34.1],[-544.4,-34.0],[-544.6,-33.8],[-544.9,-33.5],[-545.2,-33.2],[-545.7,-32.7],[-546.0,-32.3],[-546.3,-31.8],[-546.7,-31.2],[-547.0,-30.9],[-547.2,-30.6],[-547.5,-30.4],[-547.8,-30.1],[-548.0,-30.0],[-548.1,-29.9],[-548.3,-29.7],[-548.7,-29.5],[-549.2,-29.3],[-549.5,-29.1],[-549.9,-29.0],[-550.4,-28.8],[-550.8,-28.7],[-551.0,-28.7],[-552.0,-28.5],[-552.8,-28.5],[-553.3,-28.4],[-553.6,-28.4],[-554.0,-28.3],[-554.3,-28.3],[-554.7,-28.2],[-555.0,-28.1],[-555.6,-27.9],[-556.0,-27.7],[-556.4,-27.6],[-556.5,-27.5],[-556.8,-27.3],[-557.1,-27.2],[-557.4,-26.9],[-557.7,-26.7],[-557.9,-26.6],[-558.2,-26.4],[-558.6,-26.3],[-559.0,-26.2],[-559.3,-26.1],[-559.6,-26.1],[-560.0,-26.2],[-560.4,-26.2],[-560.8,-26.2],[-561.0,-26.2],[-561.3,-26.3],[-561.8,-26.2],[-562.2,-26.1],[-562.6,-25.9],[-563.1,-25.7],[-563.5,-25.4],[-564.5,-25.0],[-565.0,-24.7],[-565.8,-24.2],[-566.3,-24.1],[-566.6,-24.0],[-567.2,-23.9],[-567.8,-24.0],[-568.2,-24.0],[-568.5,-24.0],[-568.9,-24.0],[-569.1,-24.0],[-569.4,-23.9],[-570.1,-23.8],[-570.6,-23.7],[-571.1,-23.6],[-571.4,-23.6],[-572.0,-23.6],[-572.7,-23.5],[-573.0,-23.5],[-573.3,-23.4],[-573.7,-23.3],[-574.1,-23.2],[-574.3,-23.1],[-574.6,-22.9],[-575.2,-22.5],[-576.4,-21.2],[-576.8,-20.6],[-577.1,-19.9],[-577.6,-18.9],[-578.2,-17.7],[-578.3,-17.4],[-579.5,-16.3],[-580.0,-16.0],[-581.7,-15.0],[-582.0,-14.8],[-582.4,-14.6],[-582.7,-14.3],[-583.1,-13.9],[-583.9,-13.4],[-584.5,-13.1],[-585.0,-12.9],[-585.4,-12.8],[-586.7,-12.8],[-587.2,-12.9],[-588.3,-13.4],[-588.8,-13.6],[-589.1,-13.7],[-589.6,-13.8],[-590.2,-13.8],[-590.5,-13.8],[-591.6,-13.7],[-592.9,-13.5],[-593.5,-13.3],[-594.4,-13.2],[-594.6,-13.1],[-595.6,-13.0],[-595.7,-12.9],[-596.2,-12.7],[-596.4,-12.6],[-596.7,-12.4],[-596.9,-12.3],[-597.1,-12.1],[-597.4,-11.8],[-597.6,-11.5],[-597.9,-11.2],[-598.0,-11.0],[-598.3,-10.8],[-598.8,-10.3],[-598.9,-10.2],[-599.0,-10.1],[-599.4,-9.8],[-599.7,-9.5],[-600.0,-9.3],[-600.7,-8.7],[-601.0,-8.5],[-601.2,-8.3],[-601.6,-7.8],[-601.8,-7.5],[-602.0,-7.2],[-602.1,-6.9],[-602.3,-6.6],[-602.4,-6.2],[-602.5,-5.9],[-602.6,-5.2],[-602.7,-4.9],[-602.8,-4.7],[-602.9,-4.3],[-603.2,-4.0],[-603.4,-3.7],[-603.7,-3.4],[-604.0,-3.1],[-604.1,-3.0],[-604.3,-2.9],[-604.6,-2.7],[-604.7,-2.6],[-605.0,-2.5],[-605.3,-2.5],[-605.6,-2.4],[-605.8,-2.4],[-606.1,-2.4],[-606.3,-2.4],[-606.6,-2.5],[-606.9,-2.5],[-607.3,-2.7],[-607.7,-2.9],[-607.9,-3.1],[-608.3,-3.3],[-608.6,-3.5],[-608.7,-3.7],[-609.1,-4.1],[-609.4,-4.5],[-609.6,-4.7],[-609.8,-4.9],[-610.0,-5.1],[-610.3,-5.2],[-610.5,-5.4],[-610.7,-5.5],[-611.0,-5.6],[-611.6,-5.7],[-612.2,-5.9],[-612.9,-6.1],[-613.4,-6.2],[-614.2,-6.5],[-614.7,-6.6],[-615.5,-6.8],[-616.0,-7.0],[-616.2,-7.0],[-616.5,-7.1],[-616.8,-7.2],[-617.2,-7.2],[-617.6,-7.2],[-618.2,-7.1],[-618.7,-7.0],[-619.1,-6.9],[-619.7,-6.7],[-620.1,-6.6],[-620.7,-6.1],[-621.0,-5.9],[-621.5,-5.5],[-621.7,-5.4],[-622.2,-4.9],[-622.5,-4.6],[-623.4,-3.9],[-623.8,-3.6],[-624.4,-3.2],[-624.5,-3.1],[-624.8,-2.9],[-625.3,-2.6],[-625.6,-2.4],[-626.1,-2.2],[-626.7,-1.9],[-627.3,-1.6],[-627.8,-1.3],[-628.0,-1.2],[-629.0,-0.6],[-629.2,-0.5],[-629.5,-0.3],[-629.9,-0.1],[-630.2,0.1],[-630.5,0.2],[-630.8,0.4],[-631.1,0.5],[-631.4,0.7],[-631.7,0.9],[-631.9,1.2],[-632.2,1.6],[-632.4,1.9],[-632.7,2.7],[-632.8,3.5],[-633.0,4.2],[-633.0,4.6],[-633.1,4.8],[-633.2,5.0],[-633.3,5.2],[-633.4,5.4],[-633.5,5.6],[-633.8,5.9],[-634.1,6.2],[-634.5,6.6],[-634.7,6.7],[-634.8,6.8],[-634.9,6.8],[-635.1,6.9],[-635.4,6.9],[-635.5,6.9],[-635.6,6.9],[-635.9,7.0],[-636.2,7.0],[-636.4,7.0],[-636.6,7.0],[-636.7,7.0],[-636.9,7.0],[-637.6,6.7],[-638.4,6.5],[-639.0,6.4],[-639.1,6.4],[-639.4,6.4],[-639.9,6.5],[-640.4,6.6],[-640.7,6.7],[-641.1,6.9],[-641.4,7.0],[-641.6,7.2],[-641.9,7.3],[-642.3,7.7],[-643.1,8.4],[-644.3,9.6],[-644.6,9.9],[-644.8,10.0],[-644.9,10.1],[-645.3,10.2],[-645.6,10.3],[-645.9,10.4],[-646.1,10.4],[-646.2,10.5],[-647.0,10.5],[-647.3,10.6],[-647.7,10.7],[-648.1,10.8],[-648.6,11.1],[-649.3,11.5],[-649.8,11.7],[-650.5,12.0],[-650.9,12.3],[-651.2,12.5],[-651.7,12.9],[-652.0,13.2],[-652.5,13.7],[-652.7,14.1],[-652.8,14.3],[-652.9,14.8],[-653.0,15.2],[-653.1,15.7],[-653.2,16.3],[-653.3,16.5],[-653.6,17.2],[-654.8,19.8],[-655.5,22.6],[-656.1,26.2],[-656.1,26.4],[-656.1,26.7],[-656.2,27.5],[-656.1,28.1],[-656.0,28.7],[-655.8,29.1],[-655.7,29.4],[-655.6,29.8],[-655.6,30.2],[-655.5,30.6],[-655.5,31.0],[-655.6,31.4],[-655.7,31.7],[-655.9,32.1],[-656.1,32.6],[-656.2,33.0],[-656.3,33.2],[-656.3,33.4],[-656.3,33.7],[-656.2,34.6],[-656.2,35.2],[-656.1,35.5],[-656.0,35.8],[-655.8,36.3],[-655.6,36.8],[-655.0,37.9],[-654.8,38.6],[-654.7,39.2],[-654.6,39.4],[-654.6,39.6],[-654.5,39.9],[-654.4,40.3],[-654.2,43.0],[-654.6,44.3],[-654.7,44.6],[-654.8,44.9],[-655.1,45.7],[-655.6,46.8],[-655.9,47.2],[-656.3,47.9],[-656.7,48.4],[-656.9,48.6],[-657.4,49.2],[-657.7,49.5],[-657.9,49.7],[-658.1,49.8],[-658.4,50.1],[-658.9,50.4],[-659.1,50.5],[-659.8,50.8],[-660.1,50.9],[-660.4,51.1],[-660.5,51.2],[-661.3,51.8],[-661.6,52.0],[-661.7,52.3],[-661.9,52.5],[-662.0,52.8],[-662.2,53.3],[-662.3,53.6],[-662.4,53.8],[-662.4,54.3],[-662.4,55.7],[-662.5,55.9],[-662.5,56.1],[-662.6,56.4],[-662.8,56.9],[-663.2,57.6],[-663.4,58.0],[-663.7,58.5],[-663.8,59.0],[-663.9,59.5],[-663.9,59.7],[-663.8,60.3],[-663.6,60.7],[-663.4,60.9],[-663.3,61.1],[-663.0,61.4],[-662.2,62.1],[-661.7,62.4],[-661.4,62.7],[-661.3,62.9],[-661.2,63.2],[-660.9,64.8],[-661.0,65.2],[-661.0,65.3],[-661.7,68.1],[-662.0,69.1],[-662.1,69.5],[-662.1,70.7],[-662.1,71.3],[-662.1,71.6],[-662.2,72.1],[-662.6,73.5],[-663.0,74.3],[-663.1,74.4],[-663.4,74.9],[-663.6,75.2],[-663.8,75.5],[-663.9,76.2],[-663.9,76.5],[-663.9,77.0],[-663.7,77.9],[-663.7,78.1],[-663.5,78.9],[-663.5,79.2],[-663.5,79.5],[-663.6,79.9],[-663.7,80.2],[-663.9,80.9],[-664.2,81.8],[-664.4,82.7],[-664.5,83.1],[-664.5,83.6],[-664.5,84.1],[-664.5,84.6],[-664.6,85.3],[-664.8,86.1],[-664.9,86.6],[-665.1,87.0],[-665.4,87.7],[-665.7,88.1],[-666.0,88.4],[-666.1,88.5],[-666.3,88.8],[-666.7,89.2],[-667.4,89.9],[-667.7,90.1],[-668.2,90.6],[-668.7,91.1],[-668.9,91.2],[-669.2,91.4],[-669.3,91.5],[-669.6,91.7],[-671.2,92.4],[-671.6,92.6],[-671.9,92.7],[-672.4,92.9],[-672.7,93.1],[-672.8,93.2],[-673.0,93.3],[-673.3,93.5],[-673.5,93.7],[-673.7,94.0],[-673.9,94.2],[-674.1,94.5],[-674.2,94.9],[-674.4,95.2],[-674.5,95.5],[-674.6,96.0],[-674.6,96.4],[-674.6,96.7],[-674.6,97.1],[-674.5,97.4],[-674.5,97.9],[-674.4,98.1],[-674.4,98.3],[-674.5,98.4],[-674.5,98.5],[-674.6,98.6],[-674.7,98.7],[-674.8,98.8],[-674.9,98.9],[-675.1,99.0],[-675.4,99.0],[-675.6,99.0],[-675.8,99.1],[-675.9,99.2],[-676.0,99.4],[-676.1,99.5],[-676.1,99.6],[-676.2,99.7],[-676.4,99.8],[-676.6,99.9],[-676.7,99.9],[-676.9,100.0],[-677.2,100.2],[-677.5,100.4],[-677.8,100.5],[-679.0,101.1],[-679.3,101.2],[-680.0,101.5],[-680.3,101.6],[-680.4,101.7],[-680.6,101.8],[-680.9,102.0],[-681.4,102.5],[-681.4,102.6],[-681.9,103.1],[-682.4,103.5],[-682.9,103.8],[-683.1,103.9],[-683.5,104.0],[-684.3,104.1],[-684.8,104.1],[-685.0,104.2],[-685.9,104.3],[-686.3,104.4],[-687.1,104.7],[-687.4,104.8],[-687.5,104.8],[-687.7,104.8],[-688.1,104.8],[-688.5,104.7],[-689.0,104.6],[-689.2,104.4],[-689.3,104.3],[-689.6,104.1],[-689.8,103.8],[-690.5,103.1],[-690.7,102.9],[-690.9,102.7],[-691.1,102.6],[-691.4,102.5],[-692.6,102.3],[-692.7,102.2],[-692.9,102.2],[-692.9,102.1],[-693.1,101.9],[-693.2,101.8],[-694.1,101.3],[-694.4,101.2],[-694.7,101.2],[-695.0,101.1],[-695.3,101.1],[-695.8,101.2],[-696.1,101.2],[-696.7,101.2],[-697.4,101.2],[-697.8,101.2],[-698.4,101.3]];
+weekRoads.push([[-396.5,-243.5],[-396.5,-243.3],[-396.5,-243.4],[-396.6,-243.6],[-396.6,-243.7],[-396.7,-244.0],[-396.8,-244.2],[-396.8,-244.3],[-396.9,-244.4],[-397.0,-244.5],[-397.1,-244.6],[-397.2,-244.7],[-397.4,-244.8],[-397.7,-245.0],[-398.0,-245.1],[-398.2,-245.2],[-398.4,-245.4],[-398.6,-245.5],[-398.7,-245.7],[-398.8,-245.9],[-398.8,-246.0],[-398.9,-246.5],[-399.0,-246.8],[-399.0,-246.9],[-399.0,-247.1],[-399.1,-247.2],[-399.1,-247.4],[-399.1,-247.5],[-399.1,-248.8],[-399.1,-249.1],[-399.1,-249.4],[-399.1,-249.5],[-399.1,-249.7],[-399.1,-250.1],[-399.1,-250.3],[-399.1,-250.5],[-399.1,-250.8],[-399.1,-251.3],[-399.1,-251.6],[-399.1,-251.9],[-399.2,-252.4],[-399.2,-252.5],[-399.2,-252.7],[-399.3,-252.7],[-399.5,-252.7],[-399.9,-252.8],[-400.6,-252.7],[-400.8,-252.7],[-401.3,-252.7],[-402.2,-252.6],[-402.5,-252.7],[-402.6,-252.7],[-403.7,-252.7],[-403.8,-253.8],[-403.8,-254.1],[-403.8,-254.2],[-403.8,-254.4],[-403.8,-255.0],[-403.8,-255.2],[-403.8,-255.6],[-403.8,-255.7],[-403.9,-256.8],[-403.9,-256.9],[-403.9,-257.0],[-404.0,-256.9],[-404.0,-256.8],[-403.9,-256.6],[-403.9,-256.1],[-403.9,-255.3],[-403.8,-255.2],[-403.8,-255.1],[-403.7,-255.1],[-403.6,-255.1],[-402.8,-255.0],[-402.7,-254.9],[-402.4,-254.9],[-402.3,-254.9],[-402.2,-254.9],[-401.9,-255.0],[-401.8,-255.0],[-400.9,-255.3],[-400.8,-255.3],[-400.7,-255.4],[-400.7,-255.5],[-400.7,-255.8]]);
+weekDrives[4]=[3,'洛阳丽枫 → 栾川维也纳',141.9,'1小时38分','2小时30分'];
+weekDrives.push([2,'龙门石窟 → 洛阳丽枫',6.3,'8分钟','30分钟（含停车）']);
 const driveSets={
 xuchang:[
  [0,'周口东站 → 开封',147,'1小时50分','2小时30分'],
@@ -926,7 +975,7 @@ cave:[
 ]
 };
 if(!gl){
- setup('museum');panel();
+ setup('week');panel();
  throw Error('三维地图需 WebGL 2，请在支持硬件加速的浏览器中打开。')
 }
 const pr=gl.createProgram();
@@ -1042,8 +1091,8 @@ function draw(){
  const stat=roads[0][0],luo=roads[1].at(-1),mount=roads[five?2:six?4:5].at(-1),longmen=roads[five?4:2].at(-1);
  const viaFy=ride.back.value==='fy',train=day===0||day===last||day===last-1&&viaFy,fy=ride.station.value==='fy';
  drives[0][0]=fy?0:1;
- const focus=day<0?[0,55]:five?(train?[235,230]:day===2?[-545,-85]:day===1?[20,-96]:cave?[-150,118]:[10,-50]):six?[[415,355],[0,-116],[-545,-90],comfort?[-545,-70]:[-475,100],comfort?[250,98]:[274,239],[475,800]][day]:[[fy?415:235,355],[0,-116],[-399,-266],[-545,-82],[-270,250],viaFy?[475,325]:[285,293],viaFy?[475,800]:[235,350]][day];
- const span=day<0?[2260,2250]:five?(train?[1750,2050]:day===2?[1120,1000]:day===1?[1500,1100]:cave?[1840,990]:[1340,1050]):six?[[1530,2080],[1450,990],museum?[620,700]:[980,940],[1080,730],comfort?[1630,1500]:[1610,1090],[1050,1100]][day]:[[1530,2080],[1450,990],[105,110],[980,920],[1450,900],viaFy?[1110,780]:[690,650],viaFy?[1050,1100]:[1550,2060]][day];
+ const focus=day<0?[0,55]:five?(train?[235,230]:day===2?[-545,-85]:day===1?[20,-96]:cave?[-150,118]:[10,-50]):week?[[415,355],[0,-116],[-401,-258],[-545,-90],[-545,-70],[250,98],[475,800]][day]:six?[[415,355],[0,-116],[-545,-90],comfort?[-545,-70]:[-475,100],comfort?[250,98]:[274,239],[475,800]][day]:[[fy?415:235,355],[0,-116],[-399,-266],[-545,-82],[-270,250],viaFy?[475,325]:[285,293],viaFy?[475,800]:[235,350]][day];
+ const span=day<0?[2260,2250]:five?(train?[1750,2050]:day===2?[1120,1000]:day===1?[1500,1100]:cave?[1840,990]:[1340,1050]):week?[[1530,2080],[1450,990],[100,106],[620,700],[1080,730],[1630,1500],[1050,1100]][day]:six?[[1530,2080],[1450,990],museum?[620,700]:[980,940],[1080,730],comfort?[1630,1500]:[1610,1090],[1050,1100]][day]:[[1530,2080],[1450,990],[105,110],[980,920],[1450,900],viaFy?[1110,780]:[690,650],viaFy?[1050,1100]:[1550,2060]][day];
  scale=Math.min((w-(small?13:54))/span[0],(h-(small?90:114))/(span[1]*Math.max(.68,f)))*zoom;
  cx=w*.5+pan[0]-scale*(c*focus[0]+s*focus[1]);cy=h*.51+pan[1]-scale*f*(c*focus[1]-s*focus[0]);
  for(const [k,a,b] of [['screen',w,h],['center',cx,cy],['rot',c,s],['tilt',f,v]])gl.uniform2f(gl.getUniformLocation(pr,k),a,b);
@@ -1095,7 +1144,7 @@ function draw(){
  for(const [path,id,rail,second] of segments){
   if(!rail&&day!==-1&&id!==day)continue;
   const width=small?2.7:4.5;
-  if(comfort&&day<0&&!rail&&id===3&&path===roads[6]){
+  if(comfort&&day<0&&!rail&&id===mountDay&&path===roads[6]){
    // 往返洛栾高速的两天交替显示。
    stroke(path,'#fffef3',width+(small?2:3),false);stroke(path,colors[id],width,false,colors[2])
   }else{
@@ -1111,7 +1160,7 @@ function draw(){
   if(x<-5||x>w+5||y<0||y>h)return;
   const compact=small||w<730,fs=compact?12:15,ht=compact?25:sub?49:32;
   if(day<0&&!compact&&!hotel){
-   const daysHere=comfort&&pt===stat?'D1 / D5':comfort&&id<5?'D'+(id+1):enhanced&&pt===roads[0].at(-1)?'D1 / D2':pt===stat?'D1 / D'+last:pt===luo?'D2 / D3':pt===fuyang&&fy&&viaFy?'D1 / D'+last+' / D'+(last+1):pt===railPath[0]?'D1 / D'+(last+1):'D'+(id+1);
+   const daysHere=comfort&&pt===stat?'D1 / D'+last:comfort&&id<last?'D'+(id+1):enhanced&&pt===roads[0].at(-1)?'D1 / D2':pt===stat?'D1 / D'+last:pt===luo?'D2 / D3':pt===fuyang&&fy&&viaFy?'D1 / D'+last+' / D'+(last+1):pt===railPath[0]?'D1 / D'+(last+1):'D'+(id+1);
    sub=daysHere+' · '+sub;
   }
   ctx.font='11px -apple-system,"PingFang SC",sans-serif';
@@ -1142,25 +1191,26 @@ function draw(){
  if(comfort){
   const hotelOffsets=tight?[[12,-43],[-52,-29],[-28,-18],[36,-62],[-40,-28]]:[[20,-64],[-86,-55],[-47,-64],[54,-102],[-38,-55]];
   stays.forEach((hotel,i)=>{
-   if(day!==-1&&day!==i)return;
-   let [a,b]=hotelOffsets[i];
-   if(museum&&day<0&&i===3)a=tight?55:84;
-   if(day===3){a=0;b=tight?-35:-59}
+   if(day!==-1&&day!==i||week&&day<0&&i===2)return;
+   let [a,b]=hotelOffsets[week&&i>=2?i-1:i];
+   if(museum&&day<0&&i===mountDay)a=tight?55:84;
+   if(day===mountDay){a=0;b=tight?-35:-59}
+   if(week&&day===2){a=tight?65:108;b=-12}
    const rate=ride[hotel.field];
-   label(stayPoints[i],hotel.city+'·'+hotel.brand,'D'+(i+1)+' 入住 · '+(rate.checkValidity()?cash(rate.value):'待补全'),i,a,b,true)
+   label(stayPoints[i],hotel.city+'·'+hotel.brand,week&&i===1&&day<0?'D2–3 连住两晚':'D'+(i+1)+(week&&i===2?' 续住 · ':' 入住 · ')+(rate.checkValidity()?cash(rate.value):'待补全'),i,a,b,true)
   });
-  if(day<1||day===4)label(stat,'周口东站',day===4?'还车 · 高铁':day===0?'会合 · 取车':'取还车',day===4?4:0,tight?38:65,tight?-35:-57);
+  if(day<1||day===last-1)label(stat,'周口东站',day===last-1?'还车 · 高铁':day===0?'会合 · 取车':'取还车',day===last-1?day:0,tight?38:65,tight?-35:-57);
   if(day===1||day<0&&!tight)label(roads[1].at(-1),'清明上河园','开封 · 看演出',1,tight?39:138,tight?14:-23);
   if(museum&&(day<0||day===2))label(roads[9].at(-1),'洛阳博物馆','上午游览',2,day<0?(tight?-31:-33):(tight?-59:-108),day<0?(tight?-83:-105):(tight?-35:-50));
   if(day<0||day===2)label(roads[3].at(-1),'龙门石窟',museum?'下午游览':'上午游览',2,tight?16:38,tight?31:53);
   if(!museum&&ride.grotto.value!=='0'&&(day===2||day<0&&!tight))label(roads[9].at(-1),'鸡冠洞','可选',2,tight?-38:-74,tight?30:42);
-  if(day<0||day===3)label(roads[5].at(-1),'老君山','赶早登山',3,tight?18:39,tight?44:74);
-  if(day<0||day===4)label(roads[7].at(-1),tight?'许昌·灞陵桥':'许昌 · 灞陵桥','午间停留',4,tight?-12:-10,tight?33:51);
+  if(day<0||day===mountDay)label(roads[5].at(-1),'老君山','赶早登山',mountDay,tight?18:39,tight?44:74);
+  if(day<0||day===last-1)label(roads[7].at(-1),tight?'许昌·灞陵桥':'许昌 · 灞陵桥','午间停留',day<0?last-1:day,tight?-12:-10,tight?33:51);
   if(day===1)label(stayPoints[0],'开封维也纳','早餐 · 退房',0,tight?-18:-35,tight?-39:-62,true);
-  if(day===2)label(stayPoints[1],'洛阳丽枫','早餐 · 退房',1,museum?(tight?58:96):(tight?-24:-41),tight?-32:-48,true);
-  if(day===3)label(stayPoints[2],'栾川维也纳','06:15 出发',2,tight?-21:-35,tight?-39:-65,true);
-  if(day===4)label(stayPoints[3],'洛阳全季','09:00 出发',3,tight?12:24,tight?-38:-52,true);
-  if(day===5)label(stayPoints[4],'阜阳全季','07:15 出发',4,tight?-61:-94,tight?24:42,true);
+  if(day===mountDay-1)label(stayPoints[day-1],'洛阳丽枫','早餐 · 退房',day-1,museum?(tight?58:96):(tight?-24:-41),tight?-32:-48,true);
+  if(day===mountDay)label(stayPoints[day-1],'栾川维也纳','06:15 出发',day-1,tight?-21:-35,tight?-39:-65,true);
+  if(day===last-1)label(stayPoints[day-1],'洛阳全季','09:00 出发',day-1,tight?12:24,tight?-38:-52,true);
+  if(day===last)label(stayPoints[day-1],'阜阳全季','07:15 出发',day-1,tight?-61:-94,tight?24:42,true);
  }else if(six){
  if(day<=0||day===4)label(stat,'周口东站',day===4?'还车 · 乘高铁':day===0?'会合 · 取车':'取车 · 还车',day<0?0:day,tight?32:58,tight?-29:-46);
  if(day<=0||day===1)label(roads[0].at(-1),day===1?'清明上河园':enhanced&&day===0?'开封 · 西司夜市':'开封',enhanced&&day!==1?'西司夜市 · 清明上河园':'清明上河园',day===0?0:1,tight?30:61,tight?-30:-47);
@@ -1196,7 +1246,7 @@ function draw(){
  if(day===5)label(roads[10].at(-1),'宿鸭湖','午后观鸟',5,tight?-32:-64,tight?-38:-57);
  }
  if(train||day<0){
-  if(legs.includes('fy')&&!(comfort&&(day<0||day===4)))label(fuyang,'阜阳',day<0&&fy&&viaFy?'机场 ⇄ 阜阳西':day===last-1?'阜阳西 · 住一晚':day===last?'阜阳机场':fy?'机场 → 阜阳西':'阜阳西 → 机场',day>=last-1?day:day<0&&viaFy?last-1:0,tight?14:34,tight?-28:-50);
+  if(legs.includes('fy')&&!(comfort&&(day<0||day===last-1)))label(fuyang,'阜阳',day<0&&fy&&viaFy?'机场 ⇄ 阜阳西':day===last-1?'阜阳西 · 住一晚':day===last?'阜阳机场':fy?'机场 → 阜阳西':'阜阳西 → 机场',day>=last-1?day:day<0&&viaFy?last-1:0,tight?14:34,tight?-28:-50);
   if(hasNight)label(stationOld,'周口站','卧铺下车',0,tight?15:45,tight?32:47);
   if(hasAir)label(airport,'新郑机场','转郑州航空港站',day===last||ride.station.value!=='air'?last:0,tight?25:40,tight?35:53);
   if(hasRail)label(railPath[4],legs.includes('eve')?'郑州':'郑州东',legs.includes('eve')?'去程郑州 · 返程郑州东':'同站换乘',day===last||!['eve','gz','hm'].includes(ride.station.value)?last:0,tight?-10:-37,day<0?(tight?-39:-44):(tight?29:45));
@@ -1204,7 +1254,7 @@ function draw(){
   if(day!==last-1)label(railPath[0],day===last?'往广东':day===0?'从广东来':'往返广东',day===-1?'往返时刻':day===last&&viaFy?'广州白云 · 12:15':modes[legs[0]][0],day===0?0:last,tight?55:82,4)
  }
  for(const [name,p] of Object.entries(cities)){
-  if(six&&name==='许昌'||['周口','洛阳','郑州','开封','驻马店'].includes(name)||tight&&['鹤壁','济源','许昌','漯河','焦作','平顶山'].includes(name))continue;
+  if((week||six)&&name==='许昌'||['周口','洛阳','郑州','开封','驻马店'].includes(name)||tight&&['鹤壁','济源','许昌','漯河','焦作','平顶山'].includes(name))continue;
   const [x,y]=project(p),fs=tight?10:12;
   if(!free(x-23,y-9,46,18)||y<74||y>h-46||x<28||x>w-25)continue;
   if(segments.some(([points,id,rail])=>(rail||day<0||day===id)&&points.some(q=>{const [a,b]=project(q);return Math.abs(x-a)<24&&Math.abs(y-b)<12})))continue;
