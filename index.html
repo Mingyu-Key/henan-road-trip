@@ -108,6 +108,7 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 @media(min-width:901px) and (max-width:1010px){#choices button b{display:block;margin:0}#choices button{padding:3px 10px;line-height:17px}#choices{flex:1}#choices button{flex:1}}
 @media(max-width:900px){#switcher{grid-template-columns:repeat(3,minmax(0,1fr)) 54px}#switcher #compare{grid-area:1/4/4/5;flex-direction:column}}
 @media(max-width:460px){#choices button b{display:block;margin:0}#choices button{padding:3px 0;line-height:15px}}
+.booking .inn>b{font-size:15px}.booking small{display:inline-block;margin-left:10px;font-size:12px;color:#56685e;font-weight:500}.booking .inn a{margin:4px 9px 3px 0}.booking .inn p{margin:6px 0}.bookingBtn{display:flex;align-items:center;justify-content:space-between;background:#194f43;color:white;width:100%;border-radius:11px;font-size:14px;font-weight:600;padding:11px 14px;margin:0 0 14px}.bookingBtn small{font-weight:500}
 </style>
 </head><body>
 <svg style="display:none"><defs>
@@ -563,7 +564,7 @@ tombDays[2]=['古墓博物馆与龙门石窟','航空城 → 洛阳古墓博物�
   ['11:45–12:45','博物馆附近午餐','就近吃牛肉汤或烩面，午后跨城往南。'],
   ['12:45–14:00','古墓博物馆 → 龙门石窟','约 23.1 公里，含停车、步行和检票。',['龙门石窟西北服务区']],
   ...loopDays[2][4].slice(5)
- ],'古墓博物馆常设展免费，提前实名预约上午场，通常周一闭馆（法定节假日除外）。冬季龙门 16:30 停售、17:00 停检，夜游暂停。洛邑古城按当天入园要求安排，限流就逛老街。'];
+ ],'古墓博物馆常设展免费，提前实名预约上午场，通常周一闭馆（法定节假日除外）。冬季龙门 16:30 停售、17:00 停检，夜游暂停。洛邑古城提前一天预约，限流就逛老街。'];
 const daySets={loop:tombDays,archive:loopDays,week:weekDays,museum:museumDays,'luoyang-stay':comfortDays,'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
 const title=()=>['五','六','七'][plan.count-5]+'日';
 
@@ -959,19 +960,47 @@ function panel(){
  (enhanced&&day===last-1?link('https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html','灞陵桥景区介绍'):'')+
  '<div class="note">'+(enhanced&&day===mountDay&&date(mountDay,true).startsWith('2027.1.30 ')?'周六遇北方小年，预留排队时间。':'')+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
  if(day===-1||day===2){
-  const warning=key==='loop'?(date(2).endsWith('周一')?'D3 逢周一，古墓博物馆通常闭馆，请核对节假日安排。':'古墓博物馆需实名预约，龙门仅排日游。'):(museum||key==='zhumadian')?'洛阳博物馆自 2026.10.19 闭馆改造，原路线仅供对比。':'';
+  const warning=key==='loop'?(date(2).endsWith('周一')?'D3 逢周一，古墓博物馆通常闭馆，请核对节假日安排。':'古墓博物馆约上午，龙门约下午，洛邑古城提前一天约。'):(museum||key==='zhumadian')?'洛阳博物馆自 2026.10.19 闭馆改造，原路线仅供对比。':'';
   if(warning)$('plan').insertAdjacentHTML('afterbegin','<div class="note"><strong>'+warning+'</strong> '+(key==='loop'?'<button onclick="document.getElementById(&quot;guide&quot;).click()">查看开放情况 ↗</button>':'<button onclick="choose(&quot;loop&quot;)">切换古墓环线 ›</button>')+'</div>');
+ }
+ if(key==='loop'&&[-1,1,2,4,5].includes(day)){
+  const btn=document.createElement('button');
+  btn.className='bookingBtn';
+  btn.innerHTML='预约日历与购票入口<small>查看 6 个景点　›</small>';
+  btn.onclick=()=>notes('河南环线 · 门票预约',bookingCalendar());
+  $('plan').prepend(btn);
  }
  document.querySelector('aside').scrollTop=0;
 }
 $('date').onchange=()=>{if($('date').value){plan.start=$('date').value;updateDays();panel();paint()}else $('date').value=plan.start||$('date').defaultValue};
-function notes(title,html){$('nt').textContent=title;$('content').innerHTML=html;$('notes').showModal()}
+function bookingCalendar(){
+ const items=[
+  [2,-4,'00:10','龙门石窟','实名购票 · 选覆盖 14:00 的日场','按 7 天含游览日推算。微信「龙门石窟官微」→ 一站购票 → 门票预约。冬季不排夜游。',
+   link('https://www.lmsk.cn/public/uploads/20251020/bb428851e5beab47cdd586a880939798.png','官方购票码')+link('https://www.lmsk.cn/','官网个人预约')+link('https://feng.ifeng.com/c/8xNubB1DxGw','放票规则')],
+  [4,-3,'00:00','老君山','实名预约 · 选日间登山','按景区 2026 年春节提前 7 天的示例推算。微信「老君山风景名胜区」→ 预约购票 → 票务订购。确认是否含两级索道往返。未买到可在 08:00 再看退票，不保证补票。',
+   link('https://you.ctrip.com/sight/luanchuan1930/9348.html','携程购票')],
+  [2,-1,'00:00','洛阳古墓博物馆','免费实名预约 · 选上午场','微信「洛阳古墓博物馆」公众号 → 散客预约。公布为提前三天、零点放票，未注明是否含当天。若还未显示目标日期，'+date(0)+' 00:00 再查。两人带预约证件原件。'+(date(2).endsWith('周一')?'注意，游览日逢周一，通常闭馆，先核对节假日安排。':''),
+   link('https://www.gumumuseum.cn/static/images/index/gzh.png','官方公众号二维码')+link('https://www.gumumuseum.cn/guide/','参观指南')+link('https://ly.bendibao.com/tour/2026929/36964.shtm','放票说明')],
+  [1,0,'建议前一天买','清明上河园','日间门票 · 可到窗口购票','微信小程序「清明上河园官方商城」。按 09:30 入园准备，无需另抢晚间付费演出票。没查到固定放票时刻。',
+   link('https://you.ctrip.com/sight/kaifeng165/9504.html','携程购票')+link('https://kf.bendibao.com/tour/202687/24486.shtm','购票流程')],
+  [2,1,'提前一天约','洛邑古城','免费预约 · 计划 20:00 入园','微信「洛邑古城」公众号 → 预约入园 → 选择日期、填写两人信息，保存预约码。官网要求提前一天，未公布固定放票时刻。建议早餐时完成。',
+   link('https://luoyigucheng.com.cn/','古城官网')+link('https://m.ly.bendibao.com/tour/21405.shtm','微信与美团预约指引')],
+  [5,5,'可现场买','灞陵桥','窗口购票 · 预计 10:15 到','微信小程序「云游许都」搜索「灞陵桥景区」，也可到景区售票处购票。普通散客无需定时抢票。',
+   link('https://you.ctrip.com/sight/xuchang465/73599.html','携程购票')+link('https://xc.bendibao.com/tour/202688/17450.shtm','购票流程')]
+ ];
+ return '<section class="booking"><h3>预约日历 · 按办理先后</h3><p>北京时间，彩色日期为查票日。前三项按现有规则推算，2027 年春节安排以售票页为准。零点指该日刚开始，建议前一晚设提醒。微信入口可截图后在微信识别，或搜索下方名称。</p>'+
+ items.map(([visit,check,time,name,type,info,links])=>'<article class="inn" style="--tone:'+colors[visit]+'"><b>'+date(check)+'　'+time+'</b><strong>'+name+'<small>D'+(visit+1)+' · '+date(visit)+' 游览</small></strong><p>'+type+'<br>'+info+'</p>'+links+'</article>').join('')+
+ '<h3>按本路线无需另抢票</h3><p>包公湖、开封府外围、鼓楼和夜市，明堂天堂、应天门和丽景门外景，西工小街、十字街、陆浑湖开放岸段、凤凰天街、和平路、曹魏古城南大街及双清湾水街。进馆、登楼、游船和付费演出另查，节前遇临时限流以现场公告为准。</p></section>';
+}
+
+function notes(title,html){$('nt').textContent=title;$('content').innerHTML=html;$('notes').showModal();$('notes').scrollTop=0;$('content').scrollTop=0}
 $('guide').onclick=()=>notes('出行清单',`
+${key==='loop'?bookingCalendar():''}
 <h3>景点开放情况 · 2027.1.2 核对</h3>
 <p>洛阳博物馆自 2026.10.19 全馆改造，预计约一年，恢复日期待定。新版环线改去机场路 6 号的洛阳古墓博物馆。旧环线可在「方案对比」中选择「原环线」。</p>
 <ul>
 <li><b>开封</b>　清明上河园未见行程期间整园闭园公告。水上演出以${link('https://www.qmsyun.com/Mobile_page/o_program.php','当天节目表')}为准。西司夜市和书店街按实际出摊安排。</li>
-<li><b>洛阳</b>　${link('https://www.gumumuseum.cn/guide/','古墓博物馆')}通常周一闭馆，法定节假日除外。常设展免费，提前实名预约。冬季${link('https://www.lmsk.cn/Pwxx','龙门石窟')}16:30 停售、17:00 停检，夜游暂停。应天门、明堂天堂和丽景门只看外景。洛邑古城留意预约及限流通知。</li>
+<li><b>洛阳</b>　${link('https://www.gumumuseum.cn/guide/','古墓博物馆')}通常周一闭馆，法定节假日除外。常设展免费，提前实名预约。冬季${link('https://www.lmsk.cn/Pwxx','龙门石窟')}16:30 停售、17:00 停检，夜游暂停。应天门、明堂天堂和丽景门只看外景。洛邑古城提前一天预约，持预约码入园。</li>
 <li><b>嵩县与栾川</b>　陆浑湖只到开放岸段。未见覆盖本次日期的${link(lj,'老君山')}或${link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞')}整园关闭公告。前晚和当天早晨复查冰雪封路、索道及十里画屏开放情况。</li>
 <li><b>平顶山、许昌与阜阳</b>　${link('https://www.xuchang.gov.cn/zjxc/005010/20261231/dcd38d1a-9c11-43d2-8a11-802ba8d58f36.html','灞陵桥和曹魏古城')}有近期活动，未见行程期间关闭公告。和平路、双清湾水街按街区散步安排，不保证深夜营业。</li>
 </ul>
