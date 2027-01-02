@@ -653,7 +653,7 @@ function setup(id){
  if(week||six){ride.station.parentElement.hidden=ride.back.parentElement.hidden=true}
  fields('rideFields',[['outPrice','去程总价（含接驳）',week?1400:five?550:650],['backPrice','返程总价（含接驳）',week?1400:five?950:650]]);
  const [km,toll,park,taxi]=museum?[1000,430,100,150]:comfort?[990,430,100,150]:({xuchang:[940,395,100,150],zhumadian:[1080,450,100,150],longmen:[936,373,60,90],cave:[855,334,60,60]})[six?'xuchang':key];
- fields('carFields',[['rent','租车费 / 天',week?200:0],['days','用车天数',five?3:last,1,1],['km',comfort&&!museum?'含市内里程 · 不含鸡冠洞':'总里程（公里）',km],['litres','百公里油耗（升）',week?6.24:7.5],['petrol','92 号油价 / 升',8.02],['toll','全程高速费',toll],['park','停车合计',park],['taxi','市内打车合计',taxi]]);
+ fields('carFields',[['rent','租车费 / 天',0],['days','用车天数',five?3:last,1,1],['km',comfort&&!museum?'含市内里程 · 不含鸡冠洞':'总里程（公里）',km],['litres','百公里油耗（升）',week?6.24:7.5],['petrol','92 号油价 / 升',8.02],['toll','全程高速费',toll],['park','停车合计',park],['taxi','市内打车合计',taxi]]);
  const hotels=comfort?stays.map((h,i)=>[h.field,'D'+(i+1)+' '+h.city+h.brand+(i===last-1?' · 单住':''),h.price]):five?[['zk','周口',220],['ly',cave?'洛阳 × 1 晚':'洛阳 × 2 晚',280],...(cave?[['lc','栾川 × 1 晚',260]]:[])]:[['room','每间每晚均价',260],['solo','阜阳单住 1 晚',260]];
  fields('stayFields',[...hotels,['meals','餐费 / 人 / 天',week?200:100],...(loop?[['leisure','夜宵与娱乐 / 人 · 全程',300]]:[]),...(enhanced?[['buffer','节前机动金 · 全团共用',450]]:[])]);
  if(five)ride.zk.parentElement.firstChild.replaceWith(Object.assign(document.createElement('span'),{id:'zkCount'}));
