@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>河南自驾地图 · 5 至 7 天行程对比</title>
-<meta name="robots" content="noindex,nofollow"><meta name="description" content="从周口东出发，经开封、洛阳、老君山。切换洛阳博物馆、许昌、驻马店、龙门石窟或鸡冠洞路线，比较每日车程、交通和预算。">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="从周口东出发，经开封、洛阳、老君山。切换洛阳古墓博物馆、许昌、驻马店、龙门石窟或鸡冠洞路线，比较每日车程、交通和预算。">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#1e382f;font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--muted:#687770;--ink:#164e42;--rule:#e3e6dc;--paper:#fffef9;--rust:#be4e2f}button,input{color:inherit;font:inherit}button{background:none;border:0;padding:0;cursor:pointer}button:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible{outline:3px solid #df8f39}a{color:#136354;text-underline-offset:3px}h1,h2,h3,p{margin:0}header,.row,nav,.brand,.stamp,.date,.tab,.tool,.day,.top,.mark,.actions,.legend,.summary,.back,.line,.launch,.close,.step{display:flex;align-items:center}header{height:82px;background:var(--paper);padding:0 30px;justify-content:space-between;border-bottom:1px solid #dedfd5;position:relative;z-index:2}.brand{gap:13px}.stamp{width:43px;height:45px;border-radius:9px;background:var(--rust);color:#fff6df;justify-content:center;font:700 28px "Songti SC",serif;box-shadow:inset 0 0 0 3px var(--rust),inset 0 0 0 4px #f7c4a5;transform:rotate(-3deg)}h1{font:800 25px/1.3 "Songti SC",serif;letter-spacing:1px}.brand p{font-size:11px;color:var(--muted);letter-spacing:1.6px}nav{gap:10px}nav button,.date,.tool{border-radius:10px;padding:10px 15px;font-weight:550;font-size:13px;background:#f2f3ec;position:relative;gap:7px;display:flex;align-items:center;white-space:nowrap}nav .mount,.launch{background:var(--ink);color:#fff}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.date input::-webkit-calendar-picker-indicator{width:100%;height:100%;position:absolute;inset:0;cursor:pointer}
 main{display:grid;grid-template-columns:clamp(354px,31%,447px) 1fr;height:calc(100dvh - 142px)}aside{background:var(--paper);box-shadow:4px 0 20px #203c3010;overflow:auto;position:relative;z-index:1;scrollbar-width:thin}#plan{padding:26px 24px 25px}.top{justify-content:space-between;gap:8px}h2{font-size:23px;letter-spacing:-.5px}.tag{background:#f8ead8;color:#975620;border-radius:6px;font-size:12px;padding:4px 9px;font-weight:600}.summary{gap:9px;color:var(--muted);font-size:13px;margin:6px 0 20px}.summary i{width:3px;height:3px;border-radius:50%;background:#87958a}
@@ -165,7 +165,8 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;width:m
 const $=id=>document.getElementById(id),ico=id=>'<svg><use href="#'+id+'"/></svg>',arrow=ico('arrow');
 const colors=['#00766D','#225CC0','#886400','#C04408','#AF245C','#7441B3','#263952'];
 const plans={
- loop:{title:'河南环线',count:7,start:'2027-01-28',km:887,max:'2小时13分',feature:'陆浑湖、老君山、平顶山 · 用车 AA',summary:'洛阳连住两晚，经陆浑湖到栾川。登老君山后往东住平顶山，经许昌回周口。河南共同费用 AA，个人往返、阜阳单住及最后一天餐费自付。'},
+ loop:{title:'河南环线',count:7,start:'2027-01-28',km:905,max:'2小时13分',feature:'古墓博物馆、陆浑湖、老君山 · 用车 AA',summary:'洛阳连住两晚，经陆浑湖到栾川。登老君山后往东住平顶山，经许昌回周口。河南共同费用 AA，个人往返、阜阳单住及最后一天餐费自付。'},
+ archive:{title:'原环线',count:7,start:'2027-01-28',km:887,max:'2小时13分',feature:'洛阳博物馆闭馆 · 仅供对比',summary:'洛阳连住两晚，经陆浑湖到栾川。登老君山后往东住平顶山，经许昌回周口。河南共同费用 AA，个人往返、阜阳单住及最后一天餐费自付。'},
  week:{title:'豫西慢游',count:7,start:'2027-01-28',km:953,max:'2小时21分',feature:'洛阳连住两晚，白天去栾川',summary:'开封看演出，洛阳连住两晚。第 4 天午后开往栾川，次日登老君山，下山回洛阳。经许昌回周口，你独自到阜阳住一晚再飞广州。'},
  museum:{title:'洛博龙门',count:6,start:'2027-01-27',km:943,max:'2小时21分',feature:'上午洛阳博物馆，下午龙门石窟',summary:'第 3 天逛洛阳博物馆和龙门石窟，晚上住栾川凤凰天街。次日早上登老君山，下山回洛阳，再经许昌回周口。'},
  'luoyang-stay':{title:'洛阳两晚',count:6,start:'2027-01-27',km:930,max:'2小时21分',feature:'下山回洛阳，次日经许昌',summary:'登山前住栾川凤凰天街，下山回洛阳，次日经许昌灞陵桥返周口。鸡冠洞往返另约 17 公里。'},
@@ -198,7 +199,7 @@ const sevenDays=
   ['07:30–08:00','酒店出发','去龙门石窟，留出停车、步行到入口的时间。',['龙门石窟']],
   ['08:00–11:30','龙门石窟','按预约时段入园，先看西山石窟与奉先寺，再到对岸看全景。'],
   ['11:30–13:30','回洛龙区、午餐','开往博物馆附近，留出午休时间。'],
-  ['14:00–16:30','洛阳博物馆','提前预约。想安静些或预约已满，可改去隋唐城遗址植物园。',['洛阳博物馆','隋唐城遗址植物园']],
+  ['14:00–16:30','洛阳博物馆','闭馆改造，改去隋唐城遗址植物园。',['洛阳博物馆','隋唐城遗址植物园']],
   ['16:30–18:00','回酒店休息','把车停在酒店，晚上打车。'],
   ['18:30–21:00','应天门外景、洛邑古城','先吃饭，再看夜景。人多就只看应天门外景，或改去洛浦公园散步。',['应天门','洛邑古城','洛浦公园']]
  ],'今晚收拾好登山装备。改日期后请重查博物馆闭馆日及夜间亮灯时间。'],
@@ -433,7 +434,7 @@ const museumDays=comfortDays.slice();
 museumDays[2]=['洛阳博物馆与龙门石窟','洛阳博物馆 → 龙门石窟 → 栾川','自驾约 155 公里 · 去栾川预留 2 小时 15 分','栾川维也纳',[
   ['08:00–09:00','自助早餐、退房','行李放入后备厢，带好预约证件原件。'],
   ['09:00–09:30','丽枫 → 洛阳博物馆','约 5.5 公里，预留停车和安检时间。',['洛阳博物馆']],
-  ['09:30–11:30','洛阳博物馆','先逛「河洛文明」基本陈列，再按兴趣看唐三彩。常设展免费，展厅以当天开放为准。'],
+  ['09:30–11:30','洛阳博物馆','已闭馆改造，原路线仅供对比。'],
   ['11:30–13:00','洛龙区午餐','在博物馆附近吃碗牛肉汤或烩面，稍作休息。'],
   ['13:00–14:00','洛阳博物馆 → 龙门石窟','约 11.6 公里，留足找车位和步行到检票口的时间。',['龙门石窟西北服务区']],
   ['14:00–17:00','龙门石窟 · 西山精华','从西山北端往南，依次看宾阳三洞、万佛洞、奉先寺，再过漫水桥到对岸拍全景。冬季按白天游览安排，不等亮灯。',['龙门石窟']],
@@ -441,11 +442,11 @@ museumDays[2]=['洛阳博物馆与龙门石窟','洛阳博物馆 → 龙门石�
   ['17:30–19:45','龙门石窟 → 栾川维也纳','经洛栾高速约 138 公里，到凤凰天街停车、办理入住。',['维也纳酒店栾川凤凰天街店']],
   ['19:45–20:45','凤凰天街晚餐','尝尝栾川豆腐，备好明早的早餐和水。',['栾川凤凰天街']],
   ['21:00 起','休息','核对老君山入园和索道公告，次日 06:15 出发。']
- ],'提前在「洛阳博物馆」公众号实名预约上午场，凭预约证件原件入馆。周一通常闭馆。龙门冬季 16:30 停售、17:00 停检，出行前再核对公告。遇雨雪提早结束游览，结冰或封路就留宿洛阳。'];
-const museumLink=()=>link('https://www.lymuseum.cn/server/','洛阳博物馆预约须知');
+ ],'洛阳博物馆已闭馆，原行程仅供对比。龙门冬季 16:30 停售、17:00 停检，出行前再核对公告。遇雨雪提早结束游览，结冰或封路就留宿洛阳。'];
+const museumLink=()=>key==='loop'?link('https://www.gumumuseum.cn/guide/','古墓博物馆参观及预约指南'):link('https://yuqing.hnr.cn/yxwjcsy/article/1/2109899949777080322','洛阳博物馆闭馆公告');
 const weekStays=[
  baseStays[0],
- {...baseStays[1],note:'连住两晚，免费停车。次日 08:00 吃早餐，09:00 出发去洛阳博物馆。'},
+ {...baseStays[1],note:'连住两晚，免费停车。次日 08:00 吃早餐。原定洛阳博物馆已闭馆。'},
  {...baseStays[1],field:'lySecond',note:'原房续住。次日睡到自然醒，09:45 前吃完早餐，午后前往栾川。'},
  ...baseStays.slice(2)
 ];
@@ -458,7 +459,7 @@ const weekDays=[
   ['17:00–17:30','返回停车场','留半小时步行或乘景交车。'],
   ['17:30–18:00','龙门石窟 → 洛阳丽枫','约 6 公里，回酒店停车。'],
   ['18:00–20:00','洛龙区晚餐','在酒店附近找家本地菜馆，尝尝连汤肉片和水席小酥肉。']
- ],'提前在「洛阳博物馆」公众号实名预约上午场，周一通常闭馆。龙门冬季 16:30 停售、17:00 停检，出发前核对当天公告。'],
+ ],'洛阳博物馆已闭馆，原行程仅供对比。龙门冬季 16:30 停售、17:00 停检，出发前核对当天公告。'],
  ['洛阳休闲游，午后去栾川','洛阳丽枫 → 栾川凤凰天街','自驾约 142 公里 · 预留 2 小时 30 分','栾川维也纳',[
   ['09:00–09:45','睡到自然醒，酒店吃早餐','丽枫自助早餐参考供应至 10:00。'],
   ['09:45–11:30','洛龙区散步，回酒店退房','想清静就沿酒店附近街区走走，天气冷就留在房间休息。'],
@@ -477,7 +478,7 @@ const weekDays=[
 const loopPoints=[[287.5,-340.7],[-405.7,-287.4],[-405.7,-287.4],[-698.4,101.3],[-84.7,122.6],basePoints[4]];
 const loopStays=[
  {field:'kfRoom',city:'开封',brand:'宜必思',name:'宜必思尚品酒店（开封鼓楼开封府店）',id:1434174,price:250,area:'鼓楼区 · 中山路中段 48 号',buffet:'07:00–10:00',note:'设地下停车场。先办入住，步行去包公湖。次日 09:00 前退房。'},
- {field:'lyRoom',city:'洛阳',brand:'航空城',name:'洛阳航空城酒店（周王城广场地铁站西工小街店）',id:810323,price:280,area:'西工区 · 体育场路 8 号',buffet:'07:00–09:00',note:'有免费停车场，建议两间房连订两晚。次日 08:00 吃早餐，09:00 出发去洛阳博物馆。'},
+ {field:'lyRoom',city:'洛阳',brand:'航空城',name:'洛阳航空城酒店（周王城广场地铁站西工小街店）',id:810323,price:280,area:'西工区 · 体育场路 8 号',buffet:'07:00–09:00',note:'有免费停车场，建议两间房连订两晚。次日 08:00 吃早餐。原定洛阳博物馆已闭馆。'},
  {...weekStays[3],note:'凤凰天街旁，酒店列有地暖和免费停车。次日 07:00 吃早餐，08:00 退房出发登山。'},
  {field:'pdsRoom',city:'平顶山',brand:'全季',name:'全季酒店（平顶山万达广场店）',id:105635773,price:260,area:'卫东区 · 建设路 904 号宏升国际 2 号楼',buffet:'07:00–10:00',note:'有免费停车场。先在万达附近吃饭，体力允许再去和平路。次日 09:00 出发去许昌。'},
  baseStays[4]
@@ -506,7 +507,7 @@ const loopDays=[
  ['洛阳博物馆与龙门石窟','航空城 → 洛阳博物馆 → 龙门石窟 → 航空城','自驾约 31 公里 · 原房续住','洛阳航空城',[
   ['08:00–09:00','自助早餐','行李留在房间，带好预约证件原件。'],
   ['09:00–09:45','航空城 → 洛阳博物馆','约 4 公里，留出停车和安检时间。',['洛阳博物馆']],
-  ['09:45–11:45','洛阳博物馆','先看河洛文明，再按兴趣看唐三彩。常设展免费。'],
+  ['09:45–11:45','洛阳博物馆','已闭馆改造，原路线仅供对比。'],
   ['11:45–13:00','洛龙区午餐','尝一碗牛肉汤或烩面。'],
   ...museumDays[2][4].slice(4,6),
   ['17:00–18:30','龙门石窟 → 航空城','回停车场，自驾约 15 公里回酒店休息。'],
@@ -554,7 +555,16 @@ const loopDays=[
  ],weekDays[5][5]],
  weekDays[6]
 ];
-const daySets={loop:loopDays,week:weekDays,museum:museumDays,'luoyang-stay':comfortDays,'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
+const tombDays=loopDays.slice();
+tombDays[2]=['古墓博物馆与龙门石窟','航空城 → 洛阳古墓博物馆 → 龙门石窟 → 航空城','自驾约 49 公里 · 原房续住','洛阳航空城',[
+  ['08:15–09:00','酒店自助早餐','早餐 09:00 结束。两人带好预约证件原件。'],
+  ['09:00–09:45','航空城 → 洛阳古墓博物馆','约 11.3 公里，机场路 6 号，留出停车和安检时间。',['洛阳古墓博物馆']],
+  ['09:45–11:45','洛阳古墓博物馆','先看历代古墓集萃，再看北魏帝王陵、宋金雕砖，按当日开放展区取舍。'],
+  ['11:45–12:45','博物馆附近午餐','就近吃牛肉汤或烩面，午后跨城往南。'],
+  ['12:45–14:00','古墓博物馆 → 龙门石窟','约 23.1 公里，含停车、步行和检票。',['龙门石窟西北服务区']],
+  ...loopDays[2][4].slice(5)
+ ],'古墓博物馆常设展免费，提前实名预约上午场，通常周一闭馆（法定节假日除外）。冬季龙门 16:30 停售、17:00 停检，夜游暂停。洛邑古城按当天入园要求安排，限流就逛老街。'];
+const daySets={loop:tombDays,archive:loopDays,week:weekDays,museum:museumDays,'luoyang-stay':comfortDays,'xuchang-plus':enhancedDays,xuchang:sixDays,zhumadian:sevenDays,longmen:longmenDays,cave:caveDays};
 const title=()=>['五','六','七'][plan.count-5]+'日';
 
 const rail='https://www.12306.cn/index/',lj='https://www.laojunshan.cn/nd.jsp?fromColId=2&id=2582';
@@ -578,7 +588,7 @@ function choices(direction){
 }
 const ride=rates.elements;
 function setup(id){
- key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';loop=key==='loop';week=loop||key==='week';museum=week||key==='museum';comfort=museum||key==='luoyang-stay';enhanced=comfort||key==='xuchang-plus';
+ key=id;plan=plans[id];plan.returnFares??={};last=plan.count-1;five=last===4;six=last===5;cave=key==='cave';loop=key==='loop'||key==='archive';week=loop||key==='week';museum=week||key==='museum';comfort=museum||key==='luoyang-stay';enhanced=comfort||key==='xuchang-plus';
  $('date').value=plan.start||$('date').defaultValue;
  stays=loop?loopStays:week?weekStays:baseStays;stayPoints=loop?loopPoints:week?weekPoints:basePoints;
  mountDay=week?4:five?2:3;
@@ -616,7 +626,7 @@ ${link('https://huoche.qunar.com/train/tickets/guangzhoubaiyun-to-zhengzhou/2026
  <p>自驾主线约 ${plan.km} 公里，预算含绕行预计 ${km} 公里。${comfort&&!museum?'鸡冠洞往返另计 16.8 公里，按选择增减油费。':''}高速预留 ${toll} 元。景点按成人票估算，不含付费演出或冬季装备。</p>
 ${link('https://www.hnls.gov.cn/contents/65415/455803.html','通行费标准')}${link('https://www.756657.com/henan/20261222.html','油价参考')}
 ${link('https://kf.bendibao.com/tour/2026917/24791.shtm','清明上河园票价')}${link('https://www.laojunshan.cn/nd.jsp?id=2592','老君山')}${link('https://www.laojunshan.cn/nd.jsp?id=2500','索道')}${link('https://www.lmsk.cn/','龙门石窟')}`;
- $('ticketFields').nextElementSibling.textContent=museum?'洛阳博物馆常设展免费，需实名预约。二级索道按往返预留，徒步可选“不坐”。':enhanced?'鸡冠洞可在第 3 天或此处跳过。二级索道按往返预留，徒步可选“不坐”。':'清明上河园按日间全价票计。保留一级索道往返，上半程徒步。优惠票可填全员平均票价。';
+ $('ticketFields').nextElementSibling.textContent=museum?(key==='loop'?'古墓博物馆常设展免费，需实名预约。':'洛阳博物馆已闭馆。')+'二级索道按往返预留，徒步可选“不坐”。':enhanced?'鸡冠洞可在第 3 天或此处跳过。二级索道按往返预留，徒步可选“不坐”。':'清明上河园按日间全价票计。保留一级索道往返，上半程徒步。优惠票可填全员平均票价。';
  if(enhanced)$('priceLinks').innerHTML+=(museum?museumLink():link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞游览须知'))+link('https://xc.bendibao.com/tour/202688/17450.shtm','灞陵桥票价');
  updateDays();price()
 }
@@ -686,7 +696,7 @@ function updateFive(){
 function updateDays(){
  if(five){updateFive();return}
  if(loop){
-  roads=loopRoads;drives=loopDrives;
+  roads=key==='loop'?tombRoads:loopRoads;drives=key==='loop'?tombDrives:loopDrives;
   $('travelHint').textContent='开封 1 晚、洛阳 2 晚、栾川和平顶山各 1 晚，共同分摊。阜阳单住及第 7 天餐费由你支付。夜宵与娱乐按每人全程另留。';
   $('rentalHint').textContent='周口东第 1 天取车、第 6 天还车。混动 SUV 按含基础保障估算。租车、油费、高速、停车与市内打车全部 AA，雪地胎另询门店。';
   $('modeNote').textContent='仅你一人经阜阳往返广州。个人交通含两端接驳，高铁和航班时刻待确认。';
@@ -879,7 +889,7 @@ function choose(id,back,write=true,out){
  panel();reset();
  if(innerWidth<=900&&scrollY>$('switcher').offsetTop)scrollTo(0,$('switcher').offsetTop)
 }
-$('choices').innerHTML=tabs.map(id=>'<button data-plan="'+id+'"><b>'+plans[id].count+'天</b>'+plans[id].title+'</button>').join('');
+$('choices').innerHTML=tabs.filter(id=>id!=='archive').map(id=>'<button data-plan="'+id+'"><b>'+plans[id].count+'天</b>'+plans[id].title+'</button>').join('');
 $('choices').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.plan)};
 window.addEventListener('hashchange',address);
 function compareRow(id,back){
@@ -923,7 +933,7 @@ function showStay(i){
   if(i!==-1&&j!==i)return '';
   const amount=ride[hotel.field],rooms=j===last-1?1:ride.rooms.value;
   const map='https://uri.amap.com/search?keyword='+encodeURIComponent(hotel.name)+'&city='+encodeURIComponent(hotel.city)+'&view=map&src=henantrip';
-  return '<section class="inn" style="--tone:'+colors[j]+'"><b>D'+(j+1)+'　'+date(j)+' · '+hotel.city+'</b><strong>'+hotel.name+'</strong><p>'+hotel.area+'</p><p>自助早餐 '+hotel.buffet+'<br>'+(key==='museum'&&j===1?'免费停车。次日 08:00 吃早餐，09:00 退房出发去洛阳博物馆。':hotel.note)+'</p><div><b>'+(amount.checkValidity()?cash(amount.value):'待补全')+' / 间 × '+rooms+' 间</b><button onclick="$(&quot;notes&quot;).close();go('+j+')">当天行程 ›</button></div>'+link('https://hotels.ctrip.com/hotels/'+hotel.id+'.html','携程看房')+link(map,'高德定位')+'</section>'
+  return '<section class="inn" style="--tone:'+colors[j]+'"><b>D'+(j+1)+'　'+date(j)+' · '+hotel.city+'</b><strong>'+hotel.name+'</strong><p>'+hotel.area+'</p><p>自助早餐 '+hotel.buffet+'<br>'+(key==='museum'&&j===1?'免费停车。次日 08:00 吃早餐，09:00 退房。原定洛阳博物馆已闭馆。' :key==='loop'&&j===1?'免费停车，连住两晚。次日 08:15 早餐，09:00 出发去古墓博物馆。':hotel.note)+'</p><div><b>'+(amount.checkValidity()?cash(amount.value):'待补全')+' / 间 × '+rooms+' 间</b><button onclick="$(&quot;notes&quot;).close();go('+j+')">当天行程 ›</button></div>'+link('https://hotels.ctrip.com/hotels/'+hotel.id+'.html','携程看房')+link(map,'高德定位')+'</section>'
  }).join('');
  notes(i===-1?last+' 晚住宿与导航':'第 '+(i+1)+' 晚 · '+stays[i].city,'<p>每间目标价 200–300 元，尚未预订。除赶早出发外优先选含早房，房价、停车及供餐以酒店确认为准。点预算可逐晚改价。</p>'+cards);
  $('notes').scrollTop=0
@@ -948,16 +958,29 @@ function panel(){
  (museum&&day===2?museumLink():enhanced&&day===2?link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞游览须知')+'<button class="visit" onclick="toggleVisit()">'+(ride.grotto.value==='0'?'加入鸡冠洞':'跳过鸡冠洞')+' · '+(ride.grotto.value==='0'?'+':'−')+cash(80*Number(ride.people.value))+(comfort?' 门票，同步调整油费':'')+'</button>':'')+
  (enhanced&&day===last-1?link('https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html','灞陵桥景区介绍'):'')+
  '<div class="note">'+(enhanced&&day===mountDay&&date(mountDay,true).startsWith('2027.1.30 ')?'周六遇北方小年，预留排队时间。':'')+d[5]+'</div><div class="step"><button '+(day===0?'disabled':'')+' onclick="go('+(day-1)+')">前一天</button><button onclick="go('+(day===last?-1:day+1)+')">'+(day===last?title()+'总览':'后一天')+'</button></div></div>';
+ if(day===-1||day===2){
+  const warning=key==='loop'?(date(2).endsWith('周一')?'D3 逢周一，古墓博物馆通常闭馆，请核对节假日安排。':'古墓博物馆需实名预约，龙门仅排日游。'):(museum||key==='zhumadian')?'洛阳博物馆自 2026.10.19 闭馆改造，原路线仅供对比。':'';
+  if(warning)$('plan').insertAdjacentHTML('afterbegin','<div class="note"><strong>'+warning+'</strong> '+(key==='loop'?'<button onclick="document.getElementById(&quot;guide&quot;).click()">查看开放情况 ↗</button>':'<button onclick="choose(&quot;loop&quot;)">切换古墓环线 ›</button>')+'</div>');
+ }
  document.querySelector('aside').scrollTop=0;
 }
 $('date').onchange=()=>{if($('date').value){plan.start=$('date').value;updateDays();panel();paint()}else $('date').value=plan.start||$('date').defaultValue};
 function notes(title,html){$('nt').textContent=title;$('content').innerHTML=html;$('notes').showModal()}
 $('guide').onclick=()=>notes('出行清单',`
+<h3>景点开放情况 · 2027.1.2 核对</h3>
+<p>洛阳博物馆自 2026.10.19 全馆改造，预计约一年，恢复日期待定。新版环线改去机场路 6 号的洛阳古墓博物馆。旧环线可在「方案对比」中选择「原环线」。</p>
+<ul>
+<li><b>开封</b>　清明上河园未见行程期间整园闭园公告。水上演出以${link('https://www.qmsyun.com/Mobile_page/o_program.php','当天节目表')}为准。西司夜市和书店街按实际出摊安排。</li>
+<li><b>洛阳</b>　${link('https://www.gumumuseum.cn/guide/','古墓博物馆')}通常周一闭馆，法定节假日除外。常设展免费，提前实名预约。冬季${link('https://www.lmsk.cn/Pwxx','龙门石窟')}16:30 停售、17:00 停检，夜游暂停。应天门、明堂天堂和丽景门只看外景。洛邑古城留意预约及限流通知。</li>
+<li><b>嵩县与栾川</b>　陆浑湖只到开放岸段。未见覆盖本次日期的${link(lj,'老君山')}或${link('https://www.jiguandong.com/xiaotieshi.html','鸡冠洞')}整园关闭公告。前晚和当天早晨复查冰雪封路、索道及十里画屏开放情况。</li>
+<li><b>平顶山、许昌与阜阳</b>　${link('https://www.xuchang.gov.cn/zjxc/005010/20261231/dcd38d1a-9c11-43d2-8a11-802ba8d58f36.html','灞陵桥和曹魏古城')}有近期活动，未见行程期间关闭公告。和平路、双清湾水街按街区散步安排，不保证深夜营业。</li>
+</ul>
+<p>以上为查询日信息，春节前的临时检修、限流和天气调整可能晚些公布。请在出发前一天复查。</p>
 <h3>按出发日期倒推</h3>
 <p>顶部日期可修改第 1 天。选择前晚出发时，日期范围含前一晚，日期只用于排期。以下是按现行规则推算的查票日期，非余票或预订确认。</p>
 <ul><li><b>${ride.station.value==='eve'?date(-15,true)+' 和 ':''}${date(-14,true)}</b>　查去程铁路票（含机场接驳）。<br><b>${date(last-14-Number(['dawn','fy'].includes(ride.back.value)),true)}</b>　查返程铁路票（含机场接驳）。12306 常规预售期含当日 15 天，具体起售时间分站查询。</li>
 ${ride.back.value==='fy'?'<li><b>'+date(last-1,true)+'</b>　周口东到阜阳西，独住阜阳一晚。<br><b>'+date(last,true)+'</b>　阜阳飞广州白云，提前确认航班时间和行李额度。</li>':''}
-${museum?'<li><b>'+date(2,true)+' 上午</b>　通过「洛阳博物馆」公众号提前实名预约，随身带预约证件原件。'+museumLink()+'</li>':''}
+${museum?'<li><b>'+date(2,true)+' 上午</b>　'+(key==='loop'?'提前通过「洛阳古墓博物馆」公众号实名预约，带上预约证件原件。':'洛阳博物馆已闭馆。')+museumLink()+'</li>':''}
 <li><b>每日安排</b>　${days.map((d,i)=>date(i)+'　'+d[0]).join('<br>')}<br>出发前核对景区开放日期、预约要求和索道公告。</li>
 <li><b>用车</b>　${$('rentalHint').textContent}核对驾驶人、保险、轮胎和冬季装备。</li>
 <li><b>住宿与餐饮</b>　${$('travelHint').textContent}</li></ul>
@@ -1053,6 +1076,11 @@ const loopDrives=[
  [5,"许昌灞陵桥 → 曹魏古城",4.6,"5分钟","1小时15分（含午餐）"],
  [5,"曹魏古城 → 周口东站",118.3,"1小时27分钟","2小时15分"]
 ];
+const tombRoads=loopRoads.slice(),tombDrives=loopDrives.slice();
+tombRoads[3]=[[-405.6,-287.4],[-406.3,-288.8],[-412.4,-286.0],[-413.9,-289.3],[-415.4,-290.7],[-415.4,-295.2],[-414.5,-300.4],[-414.9,-304.2],[-413.8,-312.7],[-414.1,-313.2],[-415.2,-313.2],[-416.3,-313.8],[-419.0,-315.7],[-419.0,-316.3],[-417.5,-316.0]];
+tombRoads[4]=[[-417.5,-316.0],[-419.0,-316.3],[-419.0,-315.3],[-415.1,-313.0],[-414.4,-312.2],[-414.1,-311.2],[-415.0,-303.8],[-414.6,-300.4],[-415.5,-295.0],[-415.5,-290.8],[-414.0,-289.4],[-408.0,-275.7],[-408.1,-274.0],[-408.7,-272.4],[-408.9,-269.4],[-407.9,-251.4],[-406.9,-247.0],[-405.3,-243.7],[-403.5,-246.7],[-401.2,-246.8],[-400.4,-246.0],[-398.8,-245.9],[-398.5,-245.3],[-397.0,-244.5],[-396.5,-243.5]];
+tombDrives[3]=[2,'洛阳航空城 → 古墓博物馆',11.3,'13分钟','45分钟（含安检）'];
+tombDrives[4]=[2,'古墓博物馆 → 龙门石窟',23.1,'21分钟','1小时15分（含停车步行）'];
 const driveSets={
 xuchang:[
  [0,'周口东站 → 开封',147,'1小时50分','2小时30分'],
@@ -1212,8 +1240,8 @@ function draw(){
  const stat=roads[0][0],luo=roads[1].at(-1),mount=roads[five?2:six?4:5].at(-1),longmen=roads[five?4:2].at(-1);
  const viaFy=ride.back.value==='fy',train=day===0||day===last||day===last-1&&viaFy,fy=ride.station.value==='fy';
  drives[0][0]=fy?0:1;
- const focus=day<0?[0,55]:five?(train?[235,230]:day===2?[-545,-85]:day===1?[20,-96]:cave?[-150,118]:[10,-50]):week?[[415,355],[0,-116],loop?[-402,-268]:[-401,-258],[-545,-90],loop?[-393,114]:[-545,-70],loop?[342,217]:[250,98],[475,800]][day]:six?[[415,355],[0,-116],[-545,-90],comfort?[-545,-70]:[-475,100],comfort?[250,98]:[274,239],[475,800]][day]:[[fy?415:235,355],[0,-116],[-399,-266],[-545,-82],[-270,250],viaFy?[475,325]:[285,293],viaFy?[475,800]:[235,350]][day];
- const span=day<0?[2260,2250]:five?(train?[1750,2050]:day===2?[1120,1000]:day===1?[1500,1100]:cave?[1840,990]:[1340,1050]):week?[[1530,2080],[1450,990],loop?[116,156]:[100,106],[620,700],loop?[980,640]:[1080,730],loop?[1250,1120]:[1630,1500],[1050,1100]][day]:six?[[1530,2080],[1450,990],museum?[620,700]:[980,940],[1080,730],comfort?[1630,1500]:[1610,1090],[1050,1100]][day]:[[1530,2080],[1450,990],[105,110],[980,920],[1450,900],viaFy?[1110,780]:[690,650],viaFy?[1050,1100]:[1550,2060]][day];
+ const focus=day<0?[0,55]:five?(train?[235,230]:day===2?[-545,-85]:day===1?[20,-96]:cave?[-150,118]:[10,-50]):week?[[415,355],[0,-116],key==='loop'?[-408,-279]:loop?[-402,-268]:[-401,-258],[-545,-90],loop?[-393,114]:[-545,-70],loop?[342,217]:[250,98],[475,800]][day]:six?[[415,355],[0,-116],[-545,-90],comfort?[-545,-70]:[-475,100],comfort?[250,98]:[274,239],[475,800]][day]:[[fy?415:235,355],[0,-116],[-399,-266],[-545,-82],[-270,250],viaFy?[475,325]:[285,293],viaFy?[475,800]:[235,350]][day];
+ const span=day<0?[2260,2250]:five?(train?[1750,2050]:day===2?[1120,1000]:day===1?[1500,1100]:cave?[1840,990]:[1340,1050]):week?[[1530,2080],[1450,990],key==='loop'?[178,202]:loop?[116,156]:[100,106],[620,700],loop?[980,640]:[1080,730],loop?[1250,1120]:[1630,1500],[1050,1100]][day]:six?[[1530,2080],[1450,990],museum?[620,700]:[980,940],[1080,730],comfort?[1630,1500]:[1610,1090],[1050,1100]][day]:[[1530,2080],[1450,990],[105,110],[980,920],[1450,900],viaFy?[1110,780]:[690,650],viaFy?[1050,1100]:[1550,2060]][day];
  scale=Math.min((w-(small?13:54))/span[0],(h-(small?90:114))/(span[1]*Math.max(.68,f)))*zoom;
  cx=w*.5+pan[0]-scale*(c*focus[0]+s*focus[1]);cy=h*.51+pan[1]-scale*f*(c*focus[1]-s*focus[0]);
  for(const [k,a,b] of [['screen',w,h],['center',cx,cy],['rot',c,s],['tilt',f,v]])gl.uniform2f(gl.getUniformLocation(pr,k),a,b);
@@ -1324,7 +1352,7 @@ function draw(){
   });
   if(day<1||day===last-1)label(stat,'周口东站',day===last-1?'还车 · 高铁':day===0?'会合 · 取车':'取还车',day===last-1?day:0,tight?38:65,tight?-35:-57);
   if(day===1||day<0&&!tight)label(roads[1].at(-1),'清明上河园','开封 · 看演出',1,tight?39:138,tight?14:-23);
-  if(museum&&(day<0||day===2))label(roads[loop?3:9].at(-1),'洛阳博物馆','上午游览',2,day<0?(tight?-31:-33):(tight?-59:-108),day<0?(tight?-83:-105):(tight?-35:-50));
+  if(museum&&(day<0||day===2))label(roads[loop?3:9].at(-1),key==='loop'?'古墓博物馆':'洛阳博物馆',key==='loop'?'上午 · 需预约':'闭馆改造',2,day<0?(tight?-31:-33):(tight?-59:-108),day<0?(tight?-83:-105):(tight?-35:-50));
   if(day<0||day===2)label(roads[loop?4:3].at(-1),'龙门石窟',museum?'下午游览':'上午游览',2,tight?16:38,tight?31:53);
   if(!museum&&ride.grotto.value!=='0'&&(day===2||day<0&&!tight))label(roads[9].at(-1),'鸡冠洞','可选',2,tight?-38:-74,tight?30:42);
   if(day<0||day===mountDay)label(roads[loop?8:5].at(-1),'老君山',loop?'08:00 出发':'赶早登山',mountDay,tight?18:39,tight?44:74);
@@ -1359,7 +1387,7 @@ function draw(){
  if(day<0||day===1||day===2||day===3)label(luo,day===2?'洛龙区酒店':'洛阳','洛龙区 · 连住两晚',day<0?2:day,tight?-35:-65,day===2?12:tight?-34:-51);
  if(day===2){
   label(oldCity,'洛邑古城','夜游 · 打车',2,tight?24:60,tight?24:35);
-  label(roads[3].at(-1),'洛阳博物馆','下午 · 提前预约',2,tight?-42:-75,tight?-24:-42);
+  label(roads[3].at(-1),'洛阳博物馆','闭馆改造',2,tight?-42:-75,tight?-24:-42);
  }
  if(day<0||day===3)label(mount,'老君山','登顶后住栾川',3,tight?25:48,tight?31:49);
  if(day===3||day===4)label(roads[6].at(-1),'栾川县城','山下住一晚',day,tight?-24:-53,tight?-32:-48);
